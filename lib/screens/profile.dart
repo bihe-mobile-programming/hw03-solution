@@ -1,59 +1,45 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:telegram_clone/models/user.dart';
-import 'package:telegram_clone/widgets/bottom_navigation_bar.dart';
 import 'package:telegram_clone/widgets/circle.dart';
+import 'package:telegram_clone/widgets/tab_bar.dart';
+import 'package:telegram_clone/widgets/tab_bar_item.dart';
 
 import '../core/constants/colors.dart';
 
 // The height of the blue header in the Figma frame.
 const profileHeaderHeight = 333.0;
 
-class Profile extends StatelessWidget {
-  const Profile({super.key, required this.user});
+class ProfileBody extends StatelessWidget {
+  const ProfileBody({super.key, required this.user});
 
   final User user;
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      primary: false,
-      backgroundColor: profileBackground,
-      // The profile background continues behind the transparent AppBar.
-      extendBodyBehindAppBar: true,
-      appBar: PreferredSize(
-        preferredSize: Size.fromHeight(103),
-        child: ProfileAppBar(
-          user: user,
-        ),
-      ),
-      body: Column(
+    return SingleChildScrollView(
+      child: Column(
         children: [
-          Expanded(
-            child: Column(
-              children: [
-                profileHeader(user),
-                profileDetails(user),
-              ],
-            ),
-          ),
-          if(user.id == 0)
-          CustomBottomNavigationBar(
-            selectedIndex: 3,
-          ),
+          profileHeader(user),
+          profileDetails(user),
+          tabBar(),
+          postsGird(user),
         ],
       ),
     );
   }
 }
 
-class ProfileAppBar extends StatelessWidget {
+class ProfileAppBar extends StatelessWidget implements PreferredSizeWidget {
   const ProfileAppBar({
     super.key,
     required this.user,
   });
 
   final User user;
+
+  @override
+  Size get preferredSize => const Size.fromHeight(103);
 
   @override
   Widget build(BuildContext context) {
@@ -68,7 +54,6 @@ class ProfileAppBar extends StatelessWidget {
         scrolledUnderElevation: 0,
         // White status bar icons, because the header behind them is blue.
         systemOverlayStyle: SystemUiOverlayStyle.light,
-        automaticallyImplyLeading: false,
         leadingWidth: 44,
         leading: user.id == 0
             ? Padding(
@@ -290,7 +275,7 @@ Widget profileButton(String iconPath, String title) {
 
 Widget profileDetails(User user) {
   return Padding(
-    padding: EdgeInsets.symmetric(vertical: 6, horizontal: 12),
+    padding: EdgeInsets.fromLTRB(12, 28, 12, 10),
     child: Container(
       // Fill the width that the padding leaves.
       width: double.infinity,
@@ -301,12 +286,11 @@ Widget profileDetails(User user) {
         color: Colors.white,
       ),
       child: Column(
+        spacing: 14,
         crossAxisAlignment: .start,
         children: [
           profileDetailItem(user.phone, 'Mobile'),
-          SizedBox(height: 14),
           profileDetailItem(user.username, 'Username'),
-          SizedBox(height: 14),
           profileDetailItem(user.birthday, 'Birthday'),
         ],
       ),
@@ -327,6 +311,33 @@ Widget profileDetailItem(String value, String label) {
         label,
         style: TextStyle(fontSize: 12, height: 1.8, color: profileLabelText),
       ),
+    ],
+  );
+}
+
+Widget tabBar() {
+  List<TabBarItem> tabBarItems = [
+    TabBarItem(isSelected: true, title: 'Posts', isMuted: false),
+    TabBarItem(title: 'Gifts', isMuted: false),
+    TabBarItem(title: 'Media', isMuted: false),
+    TabBarItem(title: 'Files', isMuted: false),
+    TabBarItem(title: 'Music', isMuted: false),
+  ];
+
+  return Padding(
+    padding: const EdgeInsets.all(14),
+    child: TelegramTabBar(width: 384, height: 36, tabBarItems: tabBarItems),
+  );
+}
+
+Widget postsGird(User user) {
+  return GridView(
+    padding: EdgeInsets.all(0),
+      physics: const NeverScrollableScrollPhysics(),
+      shrinkWrap: true,
+    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2),
+    children: [
+      for (String postUrl in user.posts) Image.network(postUrl, errorBuilder: (context, error, stackTrace) => Icon(Icons.error, size: 40,),),
     ],
   );
 }

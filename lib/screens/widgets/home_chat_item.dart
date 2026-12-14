@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:telegram_clone/core/constants/colors.dart';
+import 'package:telegram_clone/core/utils/random_color.dart';
 import 'package:telegram_clone/models/chat.dart';
+import 'package:telegram_clone/models/user.dart';
+import 'package:telegram_clone/screens/profile.dart';
 import 'package:telegram_clone/widgets/circle.dart';
 import 'package:telegram_clone/widgets/unread_badge.dart';
 
-class HomeChatItem extends StatelessWidget {
+class HomeChatItem extends StatefulWidget {
   const HomeChatItem({
     super.key,
     required this.chat,
@@ -13,18 +16,48 @@ class HomeChatItem extends StatelessWidget {
   final Chat chat;
 
   @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 10),
-      child: Row(
-        spacing: 12,
-        children: [
-          ChatItemAvatar(chat: chat),
-          ChatItemData(
-            chat: chat,
+  State<HomeChatItem> createState() => _HomeChatItemState();
+}
+
+class _HomeChatItemState extends State<HomeChatItem> {
+  void _onItemTapped(User user) {
+    setState(() {
+      Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (context) => Scaffold(
+            extendBodyBehindAppBar: true,
+            appBar: ProfileAppBar(user: user),
+            body: ProfileBody(user: user),
           ),
-          ChatItemDetails(chat: chat),
-        ],
+        ),
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: () {
+        if (widget.chat.user == null) {
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text('Profile unavailable')));
+          return;
+        }
+        _onItemTapped(widget.chat.user!);
+      },
+      child: Padding(
+        padding: EdgeInsets.symmetric(vertical: 10),
+        child: Row(
+          spacing: 12,
+          children: [
+            ChatItemAvatar(chat: widget.chat),
+            ChatItemData(
+              chat: widget.chat,
+            ),
+            ChatItemDetails(chat: widget.chat),
+          ],
+        ),
       ),
     );
   }
@@ -51,15 +84,15 @@ class ChatItemAvatar extends StatelessWidget {
               backgroundImage: AssetImage('assets/images/Saved.png'),
             ),
 
-            .private => Circle(
+            .private || .bot => Circle(
               diameter: 52,
-              padding: 2,
-              gradient: storyGradient,
+              padding: chat.user?.hasStory == true ? 2 : 0,
+              gradient: chat.user?.hasStory == true ? storyGradient : null,
               child: Circle(
                 color: Colors.white,
-                diameter: 50,
+                diameter: 52,
                 child: CircleAvatar(
-                  radius: 24,
+                  radius: 26,
                   backgroundColor: profileBackground,
                   backgroundImage: chat.avatarUrl != null
                       ? NetworkImage(
@@ -68,18 +101,20 @@ class ChatItemAvatar extends StatelessWidget {
                       : null,
                   child: chat.avatarUrl == null
                       //Needs more work
-                      ? Text(
-                          chat.user!.name.split(' ').first[0] +
-                              chat.user!.name.split(' ').last[0],
+                      ? Circle(
+                          diameter: 52,
+                          color: generateRandomColor(),
+                          child: Center(
+                            child: Text(
+                              style: TextStyle(color: profileBackground),
+                              chat.user!.name.split(' ').first[0] +
+                                  chat.user!.name.split(' ').last[0],
+                            ),
+                          ),
                         )
                       : null,
                 ),
               ),
-            ),
-
-            .bot => CircleAvatar(
-              radius: 26,
-              backgroundImage: NetworkImage(chat.avatarUrl!),
             ),
           },
           if (chat.user?.isOnline ?? false)
@@ -197,7 +232,12 @@ Row chatItemMessage(Chat chat) {
             clipBehavior: .antiAlias,
             width: 18,
             height: 18,
-            child: Image.network(chat.filePreviewUrl!),
+            child: Image.network(
+              chat.filePreviewUrl!,
+              errorBuilder: (context, error, stackTrace) {
+                return Center(child: Icon(Icons.error, size: 18,));
+              },
+            ),
           ),
         ),
       Expanded(
