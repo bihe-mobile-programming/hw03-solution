@@ -37,12 +37,14 @@ class Contacts extends StatelessWidget {
               ],
             ),
           ),
-          Container(
-            decoration: BoxDecoration(
-              color: tabBarBackground,
-              borderRadius: BorderRadius.circular(16),
+          Expanded(
+            child: Container(
+              decoration: BoxDecoration(
+                color: tabBarBackground,
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: ContactsList(users: getUsers()),
             ),
-            child: ContactsList(users: getUsers()),
           ),
         ],
       ),
