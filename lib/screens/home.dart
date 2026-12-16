@@ -17,7 +17,7 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return  chatBody();
+    return chatBody();
   }
 }
 
@@ -127,22 +127,18 @@ class StoryAvatars extends StatelessWidget {
               storyRing(left: 0, color: storyRed),
               storyPicture(
                 left: 44,
-                child: ClipOval(
-                  child: Image.asset('assets/images/Pepe.png', fit: .cover),
+                avatar: AssetImage(
+                  'assets/images/Pepe.png',
                 ),
               ),
               storyPicture(
                 left: 22,
-                child: ClipOval(
-                  child: Image.asset('assets/images/Dog.png', fit: .cover),
-                ),
+                avatar: AssetImage('assets/images/Dog.png'),
               ),
               storyPicture(
                 left: 0,
-                child: CircleAvatar(
-                  backgroundColor: storyRed,
-                  child: Image.asset('assets/images/Strawberry.png'),
-                ),
+                avatar: AssetImage('assets/images/Strawberry.png'),
+                backgroundColor: storyRed
               ),
             ],
           ),
@@ -156,24 +152,46 @@ class StoryAvatars extends StatelessWidget {
 Widget storyRing({required double left, Color? color, Gradient? gradient}) {
   return Positioned(
     left: left,
-    child: Circle(diameter : 32, color: color, gradient: gradient),
+    child: Circle(radius: 16, color: color, gradient: gradient),
   );
 }
 
 // One story picture with its white border, 2 pixels inside its ring.
-Widget storyPicture({required double left, required Widget child}) {
+Widget storyPicture({
+  required double left,
+  required ImageProvider<Object> avatar,
+  Color? backgroundColor
+}) {
   return Positioned(
     left: left + 2,
     top: 2,
-    child: Circle(diameter: 28, color: Colors.white, child: child),
+    child: Circle(
+      radius: 14,
+      color: Colors.white,
+      child: CircleAvatar(
+        radius: 13,
+        backgroundImage: avatar,
+        backgroundColor: backgroundColor,
+      ),
+    ),
   );
 }
 
 Widget chatBody() {
   List<TabBarItem> tabBarItems = [
     TabBarItem(isSelected: true, title: 'All Chats', isMuted: false),
-    TabBarItem(isSelected: false, title: 'Groups', isMuted: true, unreadCount: 6,),
-    TabBarItem(isSelected: false, title: 'WORK', isMuted: false, unreadCount: 2,),
+    TabBarItem(
+      isSelected: false,
+      title: 'Groups',
+      isMuted: true,
+      unreadCount: 6,
+    ),
+    TabBarItem(
+      isSelected: false,
+      title: 'WORK',
+      isMuted: false,
+      unreadCount: 2,
+    ),
     TabBarItem(isSelected: false, title: 'BOTS', isMuted: false),
   ];
 

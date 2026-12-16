@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:telegram_clone/core/constants/colors.dart';
-import 'package:telegram_clone/core/utils/random_color.dart';
 import 'package:telegram_clone/models/chat.dart';
 import 'package:telegram_clone/models/user.dart';
 import 'package:telegram_clone/screens/profile.dart';
-import 'package:telegram_clone/widgets/circle.dart';
+import 'package:telegram_clone/widgets/avatar.dart';
+import 'package:telegram_clone/widgets/online_dot.dart';
 import 'package:telegram_clone/widgets/unread_badge.dart';
 
 class HomeChatItem extends StatefulWidget {
@@ -51,7 +51,7 @@ class _HomeChatItemState extends State<HomeChatItem> {
         child: Row(
           spacing: 12,
           children: [
-            ChatItemAvatar(chat: widget.chat),
+            avatar(widget.chat),
             ChatItemData(
               chat: widget.chat,
             ),
@@ -63,84 +63,30 @@ class _HomeChatItemState extends State<HomeChatItem> {
   }
 }
 
-class ChatItemAvatar extends StatelessWidget {
-  const ChatItemAvatar({
-    super.key,
-    required this.chat,
-  });
+Widget avatar(Chat chat) {
+  return switch (chat.type) {
+    .saved => Avatar(
+      assetName: 'Saved.png',
+      userName: '',
+    ),
 
-  final Chat chat;
+    .private => Stack(
+      children: [
+        Avatar(
+          userName: chat.name,
+          imageUrl: chat.user!.avatarUrl,
+          gradient: chat.user!.hasStory ? storyGradient : null,
+        ),
+        if (chat.user?.isOnline ?? false)
+          OnlineDot(top: 38, left: 38, diameter: 8),
+      ],
+    ),
 
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: 52,
-      width: 52,
-      child: Stack(
-        children: [
-          switch (chat.type) {
-            .saved => CircleAvatar(
-              radius: 26,
-              backgroundImage: AssetImage('assets/images/Saved.png'),
-            ),
-
-            .private || .bot => Circle(
-              diameter: 52,
-              padding: chat.user?.hasStory == true ? 2 : 0,
-              gradient: chat.user?.hasStory == true ? storyGradient : null,
-              child: Circle(
-                color: Colors.white,
-                diameter: 52,
-                child: CircleAvatar(
-                  radius: 26,
-                  backgroundColor: profileBackground,
-                  backgroundImage: chat.avatarUrl != null
-                      ? NetworkImage(
-                          chat.avatarUrl!,
-                        )
-                      : null,
-                  child: chat.avatarUrl == null
-                      //Needs more work
-                      ? Circle(
-                          diameter: 52,
-                          color: generateRandomColor(),
-                          child: Center(
-                            child: Text(
-                              style: TextStyle(color: profileBackground),
-                              chat.user!.name.split(' ').first[0] +
-                                  chat.user!.name.split(' ').last[0],
-                            ),
-                          ),
-                        )
-                      : null,
-                ),
-              ),
-            ),
-          },
-          if (chat.user?.isOnline ?? false)
-            Positioned(
-              top: 39,
-              left: 39,
-              child: Container(
-                width: 10,
-                height: 10,
-                decoration: BoxDecoration(shape: .circle, color: Colors.white),
-                child: Center(
-                  child: Container(
-                    width: 8,
-                    height: 8,
-                    decoration: BoxDecoration(
-                      shape: .circle,
-                      color: telegramGreen,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
+    .bot => Avatar(
+      userName: chat.name,
+      imageUrl: chat.avatarUrl,
+    ),
+  };
 }
 
 class ChatItemData extends StatelessWidget {
@@ -235,7 +181,12 @@ Row chatItemMessage(Chat chat) {
             child: Image.network(
               chat.filePreviewUrl!,
               errorBuilder: (context, error, stackTrace) {
-                return Center(child: Icon(Icons.error, size: 18,));
+                return Center(
+                  child: Icon(
+                    Icons.error,
+                    size: 18,
+                  ),
+                );
               },
             ),
           ),

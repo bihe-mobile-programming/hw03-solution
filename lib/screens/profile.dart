@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:telegram_clone/models/user.dart';
+import 'package:telegram_clone/widgets/avatar.dart';
 import 'package:telegram_clone/widgets/circle.dart';
 import 'package:telegram_clone/widgets/tab_bar.dart';
 import 'package:telegram_clone/widgets/tab_bar_item.dart';
@@ -132,39 +133,16 @@ Widget profileSummary(User user) {
               BoxShadow(color: profileAvatarGlow, blurRadius: 10),
             ],
           ),
-          child: user.hasStory
-              ? Circle(
-                  color: profileBackground,
-                  diameter: 98,
-                  child: Circle(
-                    color: profileHeaderBlue,
-                    diameter: 88,
-                    child: CircleAvatar(
-                      radius: 42,
-                      backgroundImage: user.avatarUrl != null
-                          ? NetworkImage(user.avatarUrl!)
-                          : null,
-                      child: user.avatarUrl == null
-                          ? Text(
-                              user.name.split(' ').first[0] +
-                                  user.name.split(' ').last[0],
-                            )
-                          : null,
-                    ),
-                  ),
-                )
-              : CircleAvatar(
-                  radius: 49,
-                  backgroundImage: user.avatarUrl != null
-                      ? NetworkImage(user.avatarUrl!)
-                      : null,
-                  child: user.avatarUrl == null
-                      ? Text(
-                          user.name.split(' ').first[0] +
-                              user.name.split(' ').last[0],
-                        )
-                      : null,
-                ),
+          child: Avatar(
+            userName: user.name,
+            radius: 49,
+            imageUrl: user.avatarUrl,
+            margin: 3,
+            profileBackground: profileHeaderBlue,
+            gradient: user.hasStory ? LinearGradient(
+              colors: [tabBarBackground, tabBarBackground],
+            ): null,
+          ),
         ),
       ),
       SizedBox(height: 18),
@@ -333,11 +311,18 @@ Widget tabBar() {
 Widget postsGird(User user) {
   return GridView(
     padding: EdgeInsets.all(0),
-      physics: const NeverScrollableScrollPhysics(),
-      shrinkWrap: true,
+    physics: const NeverScrollableScrollPhysics(),
+    shrinkWrap: true,
     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2),
     children: [
-      for (String postUrl in user.posts) Image.network(postUrl, errorBuilder: (context, error, stackTrace) => Icon(Icons.error, size: 40,),),
+      for (String postUrl in user.posts)
+        Image.network(
+          postUrl,
+          errorBuilder: (context, error, stackTrace) => Icon(
+            Icons.error,
+            size: 40,
+          ),
+        ),
     ],
   );
 }

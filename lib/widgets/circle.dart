@@ -3,15 +3,13 @@ import 'package:flutter/material.dart';
 class Circle extends StatelessWidget {
   const Circle({
     super.key,
-    required this.diameter,
-    this.padding = 1.5,
+    required this.radius,
     this.gradient,
     this.color,
     this.child,
   });
 
-  final double diameter;
-  final double? padding;
+  final double radius;
   final Gradient? gradient;
   final Color? color;
   final Widget? child;
@@ -19,15 +17,14 @@ class Circle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: diameter,
-      height: diameter,
-      padding: EdgeInsets.all(padding!),
+      width: radius * 2,
+      height: radius * 2,
       decoration: BoxDecoration(
-        shape: .circle,
+        shape: BoxShape.circle,
         color: color,
         gradient: gradient,
       ),
-      child: child,
+      child: Center(child: child),
     );
   }
 }
