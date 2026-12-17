@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:telegram_clone/models/user.dart';
 import 'package:telegram_clone/widgets/avatar.dart';
-import 'package:telegram_clone/widgets/circle.dart';
+import 'package:telegram_clone/widgets/custom_placeholder.dart';
 import 'package:telegram_clone/widgets/tab_bar.dart';
 import 'package:telegram_clone/widgets/tab_bar_item.dart';
 
@@ -11,20 +11,47 @@ import '../core/constants/colors.dart';
 // The height of the blue header in the Figma frame.
 const profileHeaderHeight = 333.0;
 
-class ProfileBody extends StatelessWidget {
+class ProfileBody extends StatefulWidget {
   const ProfileBody({super.key, required this.user});
 
   final User user;
 
   @override
+  State<ProfileBody> createState() => _ProfileBodyState();
+}
+
+class _ProfileBodyState extends State<ProfileBody> {
+  int _selectedIndex = 0;
+
+  void _onItemTapped(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
+    return Scaffold(
+      extendBodyBehindAppBar: true,
+
+      appBar: ProfileAppBar(user: widget.user),
+      body: Column(
         children: [
-          profileHeader(user),
-          profileDetails(user),
-          tabBar(),
-          postsGird(user),
+          profileHeader(widget.user),
+          profileDetails(widget.user),
+          tabBar(_onItemTapped, _selectedIndex),
+          Expanded(
+            child: IndexedStack(
+              index: _selectedIndex,
+              children: [
+                postsGird(widget.user),
+                CustomPlaceholder(body: 'Gifts', fontSize: 50),
+                CustomPlaceholder(body: 'Media', fontSize: 50),
+                CustomPlaceholder(body: 'Files', fontSize: 50),
+                CustomPlaceholder(body: 'Music', fontSize: 50),
+              ],
+            ),
+          ),
         ],
       ),
     );
@@ -139,9 +166,11 @@ Widget profileSummary(User user) {
             imageUrl: user.avatarUrl,
             margin: 3,
             profileBackground: profileHeaderBlue,
-            gradient: user.hasStory ? LinearGradient(
-              colors: [tabBarBackground, tabBarBackground],
-            ): null,
+            gradient: user.hasStory
+                ? LinearGradient(
+                    colors: [tabBarBackground, tabBarBackground],
+                  )
+                : null,
           ),
         ),
       ),
@@ -190,34 +219,37 @@ Widget profileActions(User user) {
     spacing: 8,
     children: [
       if (user.id == 0) ...[
-        profileButton(
-          'assets/images/set_photo.png',
-          'Set Photo',
-        ),
-        profileButton('assets/images/edit.png', 'Edit Info'),
-        profileButton(
-          'assets/images/settings_profile.png',
-          'Settings',
-        ),
+        profileButton('assets/images/set_photo.png', 'Set Photo', 21, 23),
+        profileButton('assets/images/edit.png', 'Edit Info', 16, 16),
+        profileButton('assets/images/settings_profile.png', 'Settings', 21, 20),
       ],
       if (user.id != 0) ...[
-        profileButton('assets/images/message.png', 'Message'),
-        profileButton('assets/images/notification.png', 'Mute'),
-        profileButton('assets/images/call.png', 'Call'),
-        profileButton('assets/images/gift.png', 'Gift'),
+        profileButton('assets/images/message.png', 'Message', 20, 20),
+        profileButton('assets/images/notification.png', 'Mute', 20, 18),
+        profileButton('assets/images/call.png', 'Call', 20, 20),
+        profileButton('assets/images/gift.png', 'Gift', 21, 20),
       ],
     ],
   );
 }
 
-Widget profileButton(String iconPath, String title) {
+Widget profileButton(
+  String iconPath,
+  String title,
+  double assetHeight,
+  double assetWidth,
+) {
   Widget buttonContent = Column(
     children: [
       SizedBox(
         height: 24,
         width: 24,
         child: Center(
-          child: Image.asset(iconPath),
+          child: Image.asset(
+            iconPath,
+            height: assetHeight,
+            width: assetWidth,
+          ),
         ),
       ),
       SizedBox(height: 4),
@@ -253,7 +285,7 @@ Widget profileButton(String iconPath, String title) {
 
 Widget profileDetails(User user) {
   return Padding(
-    padding: EdgeInsets.fromLTRB(12, 28, 12, 10),
+    padding: EdgeInsets.fromLTRB(12, user.id == 0 ? 6 : 28, 12, 10),
     child: Container(
       // Fill the width that the padding leaves.
       width: double.infinity,
@@ -293,9 +325,9 @@ Widget profileDetailItem(String value, String label) {
   );
 }
 
-Widget tabBar() {
+Widget tabBar(ValueChanged<int> onItemTapped, int selectedIndex) {
   List<TabBarItem> tabBarItems = [
-    TabBarItem(isSelected: true, title: 'Posts', isMuted: false),
+    TabBarItem(title: 'Posts', isMuted: false),
     TabBarItem(title: 'Gifts', isMuted: false),
     TabBarItem(title: 'Media', isMuted: false),
     TabBarItem(title: 'Files', isMuted: false),
@@ -304,25 +336,51 @@ Widget tabBar() {
 
   return Padding(
     padding: const EdgeInsets.all(14),
-    child: TelegramTabBar(width: 384, height: 36, tabBarItems: tabBarItems),
+    child: TelegramTabBar(
+      onItemTapped: onItemTapped,
+      selectedIndex: selectedIndex,
+      horizontalMargin: 12,
+      verticalMargin: 8,
+      height: 36,
+      tabBarItems: tabBarItems,
+    ),
   );
 }
 
 Widget postsGird(User user) {
-  return GridView(
-    padding: EdgeInsets.all(0),
-    physics: const NeverScrollableScrollPhysics(),
-    shrinkWrap: true,
-    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2),
-    children: [
-      for (String postUrl in user.posts)
-        Image.network(
-          postUrl,
-          errorBuilder: (context, error, stackTrace) => Icon(
-            Icons.error,
-            size: 40,
+  return Container(
+    clipBehavior: .antiAlias,
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.only(
+        topLeft: Radius.circular(25),
+        topRight: Radius.circular(25),
+      ),
+    ),
+    child: GridView(
+      padding: EdgeInsets.only(
+        right: 1,
+        left: 1,
+        bottom: user.id == 0 ? 100 : 50,
+      ),
+      shrinkWrap: true,
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        mainAxisExtent: 255,
+      ),
+      children: [
+        for (String postUrl in user.posts)
+          Padding(
+            padding: const EdgeInsets.only(left: 1, right: 1, bottom: 1),
+            child: Image.network(
+              postUrl,
+              errorBuilder: (context, error, stackTrace) => Icon(
+                Icons.error,
+                size: 40,
+              ),
+              fit: .cover,
+            ),
           ),
-        ),
-    ],
+      ],
+    ),
   );
 }

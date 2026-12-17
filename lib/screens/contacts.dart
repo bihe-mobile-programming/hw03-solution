@@ -9,44 +9,47 @@ class Contacts extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsetsGeometry.only(top: 7, left: 14, right: 14),
-      child: Column(
-        mainAxisSize: .min,
-        spacing: 18,
-        children: [
-          Container(
-            padding: EdgeInsets.symmetric(vertical: 9, horizontal: 19),
-            decoration: BoxDecoration(
-              color: tabBarBackground,
-              borderRadius: BorderRadius.circular(16),
-            ),
-            child: Column(
-              spacing: 18,
-              children: [
-                ContactsActionButton(
-                  color: Color(0xff1DA4ED),
-                  title: 'Invite Friends',
-                  child: Image.asset('assets/images/invite_friends.png'),
-                ),
-                ContactsActionButton(
-                  color: Color(0xff38CC47),
-                  title: 'Recent Calls',
-                  child: Image.asset('assets/images/call.png'),
-                ),
-              ],
-            ),
-          ),
-          Expanded(
-            child: Container(
+    return Scaffold(
+      appBar: ContactsAppBar(),
+      body: Padding(
+        padding: EdgeInsetsGeometry.only(top: 7, left: 14, right: 14),
+        child: Column(
+          mainAxisSize: .min,
+          spacing: 18,
+          children: [
+            Container(
+              padding: EdgeInsets.symmetric(vertical: 9, horizontal: 19),
               decoration: BoxDecoration(
                 color: tabBarBackground,
                 borderRadius: BorderRadius.circular(16),
               ),
-              child: ContactsList(users: getUsers()),
+              child: Column(
+                spacing: 18,
+                children: [
+                  ContactsActionButton(
+                    color: Color(0xff1DA4ED),
+                    title: 'Invite Friends',
+                    child: Image.asset('assets/images/invite_friends.png'),
+                  ),
+                  ContactsActionButton(
+                    color: Color(0xff38CC47),
+                    title: 'Recent Calls',
+                    child: Image.asset('assets/images/call.png'),
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+            Expanded(
+              child: Container(
+                decoration: BoxDecoration(
+                  color: tabBarBackground,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: ContactsList(users: getUsers()),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

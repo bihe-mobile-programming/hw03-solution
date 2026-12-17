@@ -5,21 +5,27 @@ import 'package:telegram_clone/widgets/unread_badge.dart';
 class TabBarItem extends StatelessWidget {
   const TabBarItem({
     super.key,
-    this.isSelected = false,
+    this.selectedIndex,
     required this.title,
     this.unreadCount,
     required this.isMuted,
+    this.index,
+    this.onTap,
   });
 
-  final bool isSelected;
+  final int? selectedIndex;
   final String title;
   final int? unreadCount;
   final bool isMuted;
+  final int? index;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
+    var isSelected = selectedIndex == index;
     return Expanded(
       child: InkWell(
+        onTap: onTap,
         child: Container(
           height: 28,
           decoration: isSelected

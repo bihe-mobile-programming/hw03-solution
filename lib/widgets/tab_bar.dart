@@ -5,45 +5,51 @@ import 'package:telegram_clone/widgets/tab_bar_item.dart';
 class TelegramTabBar extends StatelessWidget {
   const TelegramTabBar({
     super.key,
-    required this.width,
     required this.height,
     required this.tabBarItems,
+    required this.horizontalMargin,
+    required this.verticalMargin,
+    required this.onItemTapped, required this.selectedIndex,
   });
 
-  final double width;
+  final double horizontalMargin;
+  final double verticalMargin;
   final double height;
+  final int selectedIndex;
   final List<TabBarItem> tabBarItems;
+  final ValueChanged<int> onItemTapped;
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 52,
-      child: Center(
-        child: Container(
-          height: 36,
-          padding: EdgeInsets.all(4),
-          decoration: BoxDecoration(
-            color: tabBarBackground,
-            borderRadius: BorderRadius.circular(20),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.grey,
-                blurRadius: 5,
-              ),
-            ],
+    return Container(
+      margin: EdgeInsets.symmetric(
+        vertical: verticalMargin,
+        horizontal: horizontalMargin,
+      ),
+      height: height,
+      padding: EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: tabBarBackground,
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.grey,
+            blurRadius: 5,
           ),
-          child: Row(
-            children: [
-              for (TabBarItem tabBarItem in tabBarItems)
-                TabBarItem(
-                  isSelected: tabBarItem.isSelected,
-                  title: tabBarItem.title,
-                  isMuted: tabBarItem.isMuted,
-                  unreadCount: tabBarItem.unreadCount,
-                ),
-            ],
-          ),
-        ),
+        ],
+      ),
+      child: Row(
+        children: [
+          for (int i = 0; i < tabBarItems.length; i++)
+            TabBarItem(
+              index: i,
+              selectedIndex: selectedIndex,
+              title: tabBarItems[i].title,
+              isMuted: tabBarItems[i].isMuted,
+              unreadCount: tabBarItems[i].unreadCount,
+              onTap: () => onItemTapped(i),
+            ),
+        ],
       ),
     );
   }

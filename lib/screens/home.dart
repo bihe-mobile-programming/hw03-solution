@@ -3,11 +3,11 @@ import 'package:telegram_clone/core/constants/colors.dart';
 import 'package:telegram_clone/data/sample_data.dart';
 import 'package:telegram_clone/screens/widgets/home_chat_list.dart';
 import 'package:telegram_clone/widgets/circle.dart';
+import 'package:telegram_clone/widgets/custom_placeholder.dart';
 import 'package:telegram_clone/widgets/tab_bar.dart';
 import 'package:telegram_clone/widgets/tab_bar_item.dart';
-import 'package:telegram_clone/widgets/unread_badge.dart';
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   const HomePage({
     super.key,
     required this.title,
@@ -16,8 +16,24 @@ class HomePage extends StatelessWidget {
   final String title;
 
   @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  int _selectedIndex = 0;
+
+  void _onItemTapped(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return chatBody();
+    return Scaffold(
+      appBar: HomeAppBar(title: widget.title),
+      body: chatBody(_onItemTapped, _selectedIndex),
+    );
   }
 }
 
@@ -138,7 +154,7 @@ class StoryAvatars extends StatelessWidget {
               storyPicture(
                 left: 0,
                 avatar: AssetImage('assets/images/Strawberry.png'),
-                backgroundColor: storyRed
+                backgroundColor: storyRed,
               ),
             ],
           ),
@@ -160,7 +176,7 @@ Widget storyRing({required double left, Color? color, Gradient? gradient}) {
 Widget storyPicture({
   required double left,
   required ImageProvider<Object> avatar,
-  Color? backgroundColor
+  Color? backgroundColor,
 }) {
   return Positioned(
     left: left + 2,
@@ -177,35 +193,45 @@ Widget storyPicture({
   );
 }
 
-Widget chatBody() {
+Widget chatBody(ValueChanged<int> onItemTapped, int selectedIndex) {
   List<TabBarItem> tabBarItems = [
-    TabBarItem(isSelected: true, title: 'All Chats', isMuted: false),
+    TabBarItem(title: 'All Chats', isMuted: false),
     TabBarItem(
-      isSelected: false,
       title: 'Groups',
       isMuted: true,
       unreadCount: 6,
     ),
     TabBarItem(
-      isSelected: false,
       title: 'WORK',
       isMuted: false,
       unreadCount: 2,
     ),
-    TabBarItem(isSelected: false, title: 'BOTS', isMuted: false),
+    TabBarItem(title: 'BOTS', isMuted: false),
   ];
 
-  return Padding(
-    padding: EdgeInsets.symmetric(horizontal: 12),
-    child: Column(
-      children: [
-        TelegramTabBar(width: 388, height: 36, tabBarItems: tabBarItems),
-        Expanded(
-          child: ChatList(
+  return Column(
+    children: [
+      TelegramTabBar(
+        onItemTapped: onItemTapped,
+        selectedIndex: selectedIndex,
+        verticalMargin: 8,
+        horizontalMargin: 12,
+        height: 36,
+        tabBarItems: tabBarItems,
+      ),
+      Expanded(
+        child: IndexedStack(
+          index: selectedIndex,
+          children: [
+            ChatList(
             chats: getAllChats(),
           ),
+          CustomPlaceholder(body: 'Groups', fontSize: 90),
+          CustomPlaceholder(body: 'Work', fontSize: 90),
+          CustomPlaceholder(body: 'Bots', fontSize: 90),
+          ]
         ),
-      ],
-    ),
+      ),
+    ],
   );
 }
