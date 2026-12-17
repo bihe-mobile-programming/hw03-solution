@@ -39,15 +39,12 @@ class _HomeChatItemState extends State<HomeChatItem> {
     return InkWell(
       onTap: () {
         if (widget.chat.user == null) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text('Profile unavailable')));
           return;
         }
         _onItemTapped(widget.chat.user!);
       },
       child: Padding(
-        padding: EdgeInsets.symmetric(vertical: 10),
+        padding: EdgeInsets.symmetric(vertical: 10, horizontal: 12),
         child: Row(
           spacing: 12,
           children: [

@@ -11,7 +11,8 @@ class Avatar extends StatelessWidget {
     this.assetName,
     this.margin = 2,
     this.gradient,
-    required this.userName, this.profileBackground,
+    required this.userName,
+    this.profileBackground,
   });
 
   final String? imageUrl;
@@ -28,7 +29,14 @@ class Avatar extends StatelessWidget {
       return assetAvatar(radius, assetName!);
     }
 
-    return networkAvatar(imageUrl, radius, gradient, margin, userName, profileBackground);
+    return networkAvatar(
+      imageUrl,
+      radius,
+      gradient,
+      margin,
+      userName,
+      profileBackground,
+    );
   }
 }
 
@@ -45,18 +53,17 @@ Widget networkAvatar(
   Gradient? gradient,
   double margin,
   String userName,
-  Color? profileBackground
+  Color? profileBackground,
 ) {
-
   profileBackground = profileBackground ?? tabBarBackground;
   final avatar = CircleAvatar(
-  radius: gradient != null ? radius - margin * 2 : radius,
-      backgroundColor: imageUrl == null ? generateRandomColor() : null,
+    radius: gradient != null ? radius - margin * 2 : radius,
+    backgroundColor: imageUrl == null ? generateRandomColor() : null,
     backgroundImage: imageUrl != null ? NetworkImage(imageUrl) : null,
     child: imageUrl == null
         ? Text(
-            getInitials(userName),
-            style: TextStyle(color: profileBackground),
+            userName[0],
+            style: TextStyle(color: tabBarBackground, fontSize: radius <= 26 ? 18 : 30),
           )
         : null,
   );
@@ -72,16 +79,4 @@ Widget networkAvatar(
       child: avatar,
     ),
   );
-}
-
-String getInitials(String name) {
-  final parts = name.trim().split(RegExp(r'\s+'));
-
-  if (name.trim().isEmpty) return '';
-
-  if (parts.length == 1) {
-    return parts.first[0].toUpperCase();
-  }
-
-  return '${parts.first[0]}${parts.last[0]}'.toUpperCase();
 }
