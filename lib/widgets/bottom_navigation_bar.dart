@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:telegram_clone/core/constants/colors.dart';
 import 'package:telegram_clone/data/sample_data.dart';
 import 'package:telegram_clone/models/user.dart';
+import 'package:telegram_clone/widgets/avatar.dart';
 
 class CustomBottomNavigationBar extends StatefulWidget {
   const CustomBottomNavigationBar({
@@ -34,7 +35,7 @@ class _CustomBottomNavigationBarState extends State<CustomBottomNavigationBar> {
       width: 328,
       height: 56,
       decoration: BoxDecoration(
-        color: navBarBackground,
+        color: primaryWhite,
         borderRadius: BorderRadius.circular(30),
         boxShadow: [BoxShadow(color: Colors.grey, blurRadius: 5)],
       ),
@@ -89,18 +90,10 @@ class _CustomBottomNavigationBarState extends State<CustomBottomNavigationBar> {
               child: Stack(
                 alignment: .bottomCenter,
                 children: [
-                  CircleAvatar(
+                  Avatar(
+                    userName: currentUser.name,
                     radius: 12,
-                    backgroundImage: currentUser.avatarUrl != null
-                        ? NetworkImage(currentUser.avatarUrl!)
-                        : null,
-                    child: currentUser.avatarUrl == null
-                        // needs more work
-                        ? Text(
-                            currentUser.name.split(' ').first[0] +
-                                currentUser.name.split(' ').last[0],
-                          )
-                        : null,
+                    imageUrl: currentUser.avatarUrl,
                   ),
                   Positioned(
                     left: 14,
@@ -120,7 +113,7 @@ class _CustomBottomNavigationBarState extends State<CustomBottomNavigationBar> {
                           ),
                           decoration: BoxDecoration(
                             shape: .circle,
-                            color: telegramBlue,
+                            color: primaryBlue,
                           ),
                           child: Text(
                             '1',
@@ -181,7 +174,7 @@ Widget bottomNavBarItem({
             Text(
               title,
               style: TextStyle(
-                color: isSelected ? telegramBlue : null,
+                color: isSelected ? primaryBlue : null,
                 fontWeight: isSelected ? FontWeight(700) : FontWeight(500),
                 fontSize: 11,
                 height: 1,
