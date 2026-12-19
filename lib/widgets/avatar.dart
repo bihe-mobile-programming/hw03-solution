@@ -55,7 +55,7 @@ Widget networkAvatar(
   String userName,
   Color? profileBackground,
 ) {
-  profileBackground = profileBackground ?? tabBarBackground;
+  profileBackground = profileBackground ?? primaryWhite;
   final avatar = CircleAvatar(
     radius: gradient != null ? radius - margin * 2 : radius,
     backgroundColor: imageUrl == null ? generateRandomColor() : null,
@@ -63,7 +63,10 @@ Widget networkAvatar(
     child: imageUrl == null
         ? Text(
             userName[0],
-            style: TextStyle(color: tabBarBackground, fontSize: radius <= 26 ? 18 : 30),
+            style: TextStyle(
+              color: primaryWhite,
+              fontSize: radius <= 26 ? 18 : 30,
+            ),
           )
         : null,
   );

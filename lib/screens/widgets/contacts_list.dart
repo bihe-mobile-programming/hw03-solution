@@ -16,7 +16,7 @@ class ContactsList extends StatelessWidget {
           padding: const EdgeInsets.only(top: 18, left: 22),
           child: Text(
             'Accounts',
-            style: TextStyle(color: telegramBlue),
+            style: TextStyle(color: primaryBlue),
           ),
         ),
         ...users.map((user) => ContactsListItem(user: user)),

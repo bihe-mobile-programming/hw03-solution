@@ -41,7 +41,7 @@ class TabBarItem extends StatelessWidget {
                 Text(
                   title,
                   style: TextStyle(
-                    color: isSelected ? telegramBlue : mutedText,
+                    color: isSelected ? primaryBlue : primaryGrey,
                     fontWeight: FontWeight(500),
                   ),
                 ),
@@ -53,7 +53,7 @@ class TabBarItem extends StatelessWidget {
                     horizontalPadding: 4,
                     fontSize: 10,
                     lineHeight: 1.2,
-                    color: isMuted ? mutedText : telegramBlue,
+                    color: isMuted ? primaryGrey : primaryBlue,
                   ),
               ],
             ),

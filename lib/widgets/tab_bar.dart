@@ -9,7 +9,8 @@ class TelegramTabBar extends StatelessWidget {
     required this.tabBarItems,
     required this.horizontalMargin,
     required this.verticalMargin,
-    required this.onItemTapped, required this.selectedIndex,
+    required this.onItemTapped,
+    required this.selectedIndex,
   });
 
   final double horizontalMargin;
@@ -29,7 +30,7 @@ class TelegramTabBar extends StatelessWidget {
       height: height,
       padding: EdgeInsets.all(4),
       decoration: BoxDecoration(
-        color: tabBarBackground,
+        color: primaryWhite,
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(

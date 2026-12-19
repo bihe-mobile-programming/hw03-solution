@@ -2,7 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:telegram_clone/core/constants/colors.dart';
 
 class OnlineDot extends StatelessWidget {
-  const OnlineDot({super.key, required this.top, required this.left, required this.diameter});
+  const OnlineDot({
+    super.key,
+    required this.top,
+    required this.left,
+    required this.diameter,
+  });
 
   final double top;
   final double left;
@@ -23,7 +28,7 @@ class OnlineDot extends StatelessWidget {
             height: diameter,
             decoration: BoxDecoration(
               shape: .circle,
-              color: telegramGreen,
+              color: primaryGreen,
             ),
           ),
         ),

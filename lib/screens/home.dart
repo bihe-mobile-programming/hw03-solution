@@ -31,6 +31,7 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: primaryWhite,
       appBar: HomeAppBar(title: widget.title),
       body: chatBody(_onItemTapped, _selectedIndex),
     );
@@ -68,7 +69,7 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight(400),
-              color: telegramBlue,
+              color: primaryBlue,
             ),
           ),
         ),
@@ -111,7 +112,7 @@ Widget newChatButton() {
     height: 46,
     child: FloatingActionButton(
       tooltip: 'Start a chat',
-      backgroundColor: newChatButtonBlue,
+      backgroundColor: primaryBlue,
       elevation: 0,
       shape: CircleBorder(),
       materialTapTargetSize: .shrinkWrap,
@@ -224,12 +225,12 @@ Widget chatBody(ValueChanged<int> onItemTapped, int selectedIndex) {
           index: selectedIndex,
           children: [
             ChatList(
-            chats: getAllChats(),
-          ),
-          CustomPlaceholder(body: 'Groups', fontSize: 90),
-          CustomPlaceholder(body: 'Work', fontSize: 90),
-          CustomPlaceholder(body: 'Bots', fontSize: 90),
-          ]
+              chats: getAllChats(),
+            ),
+            CustomPlaceholder(body: 'Groups', fontSize: 90),
+            CustomPlaceholder(body: 'Work', fontSize: 90),
+            CustomPlaceholder(body: 'Bots', fontSize: 90),
+          ],
         ),
       ),
     ],

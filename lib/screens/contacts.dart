@@ -10,6 +10,7 @@ class Contacts extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: secondaryWhite,
       appBar: ContactsAppBar(),
       body: Padding(
         padding: EdgeInsetsGeometry.only(top: 7, left: 14, right: 14),
@@ -20,19 +21,19 @@ class Contacts extends StatelessWidget {
             Container(
               padding: EdgeInsets.symmetric(vertical: 9, horizontal: 19),
               decoration: BoxDecoration(
-                color: tabBarBackground,
+                color: primaryWhite,
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Column(
                 spacing: 18,
                 children: [
                   ContactsActionButton(
-                    color: Color(0xff1DA4ED),
+                    color: secondryBlue,
                     title: 'Invite Friends',
                     child: Image.asset('assets/images/invite_friends.png'),
                   ),
                   ContactsActionButton(
-                    color: Color(0xff38CC47),
+                    color: primaryGreen,
                     title: 'Recent Calls',
                     child: Image.asset('assets/images/call.png'),
                   ),
@@ -42,7 +43,7 @@ class Contacts extends StatelessWidget {
             Expanded(
               child: Container(
                 decoration: BoxDecoration(
-                  color: tabBarBackground,
+                  color: primaryWhite,
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: ContactsList(users: getUsers()),
@@ -66,7 +67,7 @@ class ContactsAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      backgroundColor: profileBackground,
+      backgroundColor: secondaryWhite,
       title: Text('Contacts'),
       actions: [
         IconButton(

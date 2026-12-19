@@ -198,7 +198,7 @@ Row chatItemMessage(Chat chat) {
             fontSize: 15,
             height: 1.2,
             fontWeight: FontWeight(400),
-            color: chat.filePreviewUrl != null ? telegramBlue : mutedText,
+            color: chat.filePreviewUrl != null ? primaryBlue : primaryGrey,
           ),
         ),
       ),
@@ -236,7 +236,7 @@ class ChatItemDetails extends StatelessWidget {
                 horizontalPadding: 6,
                 fontSize: 13,
                 lineHeight: 1.1,
-                color: telegramBlue,
+                color: primaryBlue,
               ),
           ],
         ),
@@ -282,7 +282,7 @@ Widget chatItemTime(Chat chat) {
         style: TextStyle(
           fontSize: 11,
           height: 1.4,
-          color: isBlue ? telegramBlue : mutedText,
+          color: isBlue ? primaryBlue : primaryGrey,
         ),
       ),
     ],
@@ -295,7 +295,7 @@ Widget chatItemTime(Chat chat) {
     padding: EdgeInsets.symmetric(horizontal: 6),
     decoration: BoxDecoration(
       borderRadius: BorderRadius.circular(8),
-      color: chat.isMuted ? mutedPinnedBackground : pinnedBackground,
+      color: chat.isMuted ? secondaryGrey : selectedBackground,
     ),
     child: time,
   );
@@ -307,7 +307,7 @@ Widget openButton() {
     child: Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(14),
-        color: telegramBlue,
+        color: primaryBlue,
       ),
       padding: EdgeInsets.symmetric(vertical: 6, horizontal: 13),
       child: Text(

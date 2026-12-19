@@ -49,7 +49,7 @@ class ContactsListItem extends StatelessWidget {
                 Text(
                   isOnline ? 'online' : user.lastSeen,
                   style: TextStyle(
-                    color: isOnline ? telegramBlue : profileLabelText,
+                    color: isOnline ? primaryBlue : primaryGrey,
                   ),
                 ),
               ],
