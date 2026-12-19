@@ -33,7 +33,7 @@ class _ProfileBodyState extends State<ProfileBody> {
   Widget build(BuildContext context) {
     return Scaffold(
       extendBodyBehindAppBar: true,
-
+      backgroundColor: secondaryWhite,
       appBar: ProfileAppBar(user: widget.user),
       body: Column(
         children: [
@@ -80,6 +80,7 @@ class ProfileAppBar extends StatelessWidget implements PreferredSizeWidget {
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
+        automaticallyImplyLeading: false,
         // White status bar icons, because the header behind them is blue.
         systemOverlayStyle: SystemUiOverlayStyle.light,
         leadingWidth: 44,
@@ -88,7 +89,10 @@ class ProfileAppBar extends StatelessWidget implements PreferredSizeWidget {
                 padding: EdgeInsets.only(left: 6),
                 child: profileIcon('assets/images/scan.png'),
               )
-            : null,
+            : Padding(
+                padding: EdgeInsets.only(left: 6),
+                child: profileBackIcon('assets/images/back.png', context),
+              ),
         actionsPadding: EdgeInsets.only(right: 6),
         actions: [profileIcon('assets/images/more_profile.png')],
       ),
@@ -110,6 +114,20 @@ Widget profileIcon(String iconPath) {
   );
 }
 
+Widget profileBackIcon(String iconPath, BuildContext context) {
+  return SizedBox(
+    width: 38,
+    height: 38,
+    child: IconButton(
+      padding: EdgeInsets.all(9),
+      onPressed: () {
+        Navigator.of(context).pop();
+      },
+      icon: Image.asset(iconPath, width: 20, height: 20),
+    ),
+  );
+}
+
 Widget profileHeader(User user) {
   return SizedBox(
     height: profileHeaderHeight,
@@ -118,7 +136,7 @@ Widget profileHeader(User user) {
         Container(
           width: double.infinity,
           height: profileHeaderHeight,
-          color: profileHeaderBlue,
+          color: profileBackground,
         ),
         if (user.id == 0)
           Positioned(
@@ -157,7 +175,7 @@ Widget profileSummary(User user) {
           decoration: BoxDecoration(
             shape: .circle,
             boxShadow: [
-              BoxShadow(color: profileAvatarGlow, blurRadius: 10),
+              BoxShadow(color: profileShadow, blurRadius: 10),
             ],
           ),
           child: Avatar(
@@ -165,10 +183,10 @@ Widget profileSummary(User user) {
             radius: 49,
             imageUrl: user.avatarUrl,
             margin: 3,
-            profileBackground: profileHeaderBlue,
+            profileBackground: profileBackground,
             gradient: user.hasStory
                 ? LinearGradient(
-                    colors: [tabBarBackground, tabBarBackground],
+                    colors: [primaryWhite, primaryWhite],
                   )
                 : null,
           ),
@@ -207,7 +225,7 @@ Widget profileSummary(User user) {
         style: TextStyle(
           fontSize: 14,
           height: 1.5,
-          color: profileOnlineText,
+          color: profileOnlineStatus,
         ),
       ),
     ],
@@ -268,7 +286,7 @@ Widget profileButton(
   return Expanded(
     child: TextButton(
       style: TextButton.styleFrom(
-        backgroundColor: profileActionBlue,
+        backgroundColor: profileActionButtonBackground,
         foregroundColor: Colors.white,
         padding: EdgeInsets.all(6),
         shape: RoundedRectangleBorder(
@@ -319,7 +337,7 @@ Widget profileDetailItem(String value, String label) {
       ),
       Text(
         label,
-        style: TextStyle(fontSize: 12, height: 1.8, color: profileLabelText),
+        style: TextStyle(fontSize: 12, height: 1.8, color: primaryGrey),
       ),
     ],
   );
