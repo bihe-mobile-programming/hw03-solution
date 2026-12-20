@@ -43,8 +43,7 @@ class TelegramTabBar extends StatelessWidget {
         children: [
           for (int i = 0; i < tabBarItems.length; i++)
             TabBarItem(
-              index: i,
-              selectedIndex: selectedIndex,
+              isSelected: selectedIndex == i,
               title: tabBarItems[i].title,
               isMuted: tabBarItems[i].isMuted,
               unreadCount: tabBarItems[i].unreadCount,
