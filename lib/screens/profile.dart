@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:telegram_clone/data/sample_data.dart';
 import 'package:telegram_clone/models/user.dart';
 import 'package:telegram_clone/widgets/avatar.dart';
 import 'package:telegram_clone/widgets/custom_placeholder.dart';
@@ -11,16 +12,20 @@ import '../core/constants/colors.dart';
 // The height of the blue header in the Figma frame.
 const profileHeaderHeight = 333.0;
 
-class ProfileBody extends StatefulWidget {
-  const ProfileBody({super.key, required this.user});
+class Profile extends StatefulWidget {
+  const Profile({super.key, required this.user});
 
   final User user;
 
   @override
-  State<ProfileBody> createState() => _ProfileBodyState();
+  State<Profile> createState() => _ProfileState();
 }
 
-class _ProfileBodyState extends State<ProfileBody> {
+class _ProfileState extends State<Profile> {
+  bool get _isMe {
+    return widget.user.id == getMe().id;
+  }
+
   int _selectedIndex = 0;
 
   void _onItemTapped(int index) {
@@ -34,24 +39,29 @@ class _ProfileBodyState extends State<ProfileBody> {
     return Scaffold(
       extendBodyBehindAppBar: true,
       backgroundColor: secondaryWhite,
-      appBar: ProfileAppBar(user: widget.user),
+      appBar: ProfileAppBar(
+        user: widget.user,
+        isMe: _isMe,
+      ),
       body: Column(
         children: [
-          profileHeader(widget.user),
-          profileDetails(widget.user),
-          tabBar(_onItemTapped, _selectedIndex),
-          Expanded(
-            child: IndexedStack(
-              index: _selectedIndex,
-              children: [
-                postsGird(widget.user),
-                CustomPlaceholder(body: 'Gifts', fontSize: 50),
-                CustomPlaceholder(body: 'Media', fontSize: 50),
-                CustomPlaceholder(body: 'Files', fontSize: 50),
-                CustomPlaceholder(body: 'Music', fontSize: 50),
-              ],
+          profileHeader(widget.user, _isMe),
+          profileDetails(widget.user, _isMe),
+          if (!_isMe) ...[
+            tabBar(_onItemTapped, _selectedIndex),
+            Expanded(
+              child: IndexedStack(
+                index: _selectedIndex,
+                children: [
+                  postsGrid(widget.user, _isMe),
+                  CustomPlaceholder(body: 'Gifts', fontSize: 50),
+                  CustomPlaceholder(body: 'Media', fontSize: 50),
+                  CustomPlaceholder(body: 'Files', fontSize: 50),
+                  CustomPlaceholder(body: 'Music', fontSize: 50),
+                ],
+              ),
             ),
-          ),
+          ],
         ],
       ),
     );
@@ -62,9 +72,11 @@ class ProfileAppBar extends StatelessWidget implements PreferredSizeWidget {
   const ProfileAppBar({
     super.key,
     required this.user,
+    required this.isMe,
   });
 
   final User user;
+  final bool isMe;
 
   @override
   Size get preferredSize => const Size.fromHeight(103);
@@ -84,7 +96,7 @@ class ProfileAppBar extends StatelessWidget implements PreferredSizeWidget {
         // White status bar icons, because the header behind them is blue.
         systemOverlayStyle: SystemUiOverlayStyle.light,
         leadingWidth: 44,
-        leading: user.id == 0
+        leading: isMe
             ? Padding(
                 padding: EdgeInsets.only(left: 6),
                 child: profileIcon('assets/images/scan.png'),
@@ -128,7 +140,7 @@ Widget profileBackIcon(String iconPath, BuildContext context) {
   );
 }
 
-Widget profileHeader(User user) {
+Widget profileHeader(User user, bool isMe) {
   return SizedBox(
     height: profileHeaderHeight,
     child: Stack(
@@ -138,7 +150,7 @@ Widget profileHeader(User user) {
           height: profileHeaderHeight,
           color: profileBackground,
         ),
-        if (user.id == 0)
+        if (isMe)
           Positioned(
             top: -5,
             height: profileHeaderHeight,
@@ -158,7 +170,7 @@ Widget profileHeader(User user) {
           left: 14,
           right: 14,
           bottom: 16,
-          child: profileActions(user),
+          child: profileActions(user, isMe),
         ),
       ],
     ),
@@ -221,7 +233,7 @@ Widget profileSummary(User user) {
         ],
       ),
       Text(
-        user.isOnline ? 'online' : user.lastSeen,
+        user.status,
         style: TextStyle(
           fontSize: 14,
           height: 1.5,
@@ -232,11 +244,11 @@ Widget profileSummary(User user) {
   );
 }
 
-Widget profileActions(User user) {
+Widget profileActions(User user, bool isME) {
   return Row(
     spacing: 8,
     children: [
-      if (user.id == 0) ...[
+      if (isME) ...[
         profileButton('assets/images/set_photo.png', 'Set Photo', 21, 23),
         profileButton('assets/images/edit.png', 'Edit Info', 16, 16),
         profileButton('assets/images/settings_profile.png', 'Settings', 21, 20),
@@ -301,9 +313,9 @@ Widget profileButton(
   );
 }
 
-Widget profileDetails(User user) {
+Widget profileDetails(User user, bool isMe) {
   return Padding(
-    padding: EdgeInsets.fromLTRB(12, user.id == 0 ? 6 : 28, 12, 10),
+    padding: EdgeInsets.fromLTRB(12, isMe ? 6 : 28, 12, 10),
     child: Container(
       // Fill the width that the padding leaves.
       width: double.infinity,
@@ -365,7 +377,7 @@ Widget tabBar(ValueChanged<int> onItemTapped, int selectedIndex) {
   );
 }
 
-Widget postsGird(User user) {
+Widget postsGrid(User user, bool isMe) {
   return Container(
     clipBehavior: .antiAlias,
     decoration: BoxDecoration(
@@ -378,7 +390,7 @@ Widget postsGird(User user) {
       padding: EdgeInsets.only(
         right: 1,
         left: 1,
-        bottom: user.id == 0 ? 100 : 50,
+        bottom: isMe ? 100 : 50,
       ),
       shrinkWrap: true,
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(

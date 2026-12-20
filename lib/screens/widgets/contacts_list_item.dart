@@ -18,11 +18,7 @@ class ContactsListItem extends StatelessWidget {
       onTap: () {
         Navigator.of(context).push(
           MaterialPageRoute(
-            builder: (context) => Scaffold(
-              extendBodyBehindAppBar: true,
-              appBar: ProfileAppBar(user: user),
-              body: ProfileBody(user: user),
-            ),
+            builder: (context) => Profile(user: user),
           ),
         );
       },
@@ -47,7 +43,7 @@ class ContactsListItem extends StatelessWidget {
               children: [
                 Text(user.name),
                 Text(
-                  isOnline ? 'online' : user.lastSeen,
+                  user.status,
                   style: TextStyle(
                     color: isOnline ? primaryBlue : primaryGrey,
                   ),
