@@ -52,6 +52,23 @@ class Contacts extends StatelessWidget {
           ],
         ),
       ),
+      floatingActionButton: Padding(
+        padding: const EdgeInsets.only(right: 20, bottom: 102),
+        child: SizedBox(
+          width: 46,
+          height: 46,
+          child: FloatingActionButton(
+            onPressed: () {},
+            shape: CircleBorder(),
+            backgroundColor: primaryBlue,
+            child: SizedBox(
+              width: 21,
+              height: 16,
+              child: Image.asset('assets/images/add_contact.png'),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
