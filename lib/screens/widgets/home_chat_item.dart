@@ -7,7 +7,7 @@ import 'package:telegram_clone/widgets/avatar.dart';
 import 'package:telegram_clone/widgets/online_dot.dart';
 import 'package:telegram_clone/widgets/unread_badge.dart';
 
-class HomeChatItem extends StatefulWidget {
+class HomeChatItem extends StatelessWidget {
   const HomeChatItem({
     super.key,
     required this.chat,
@@ -15,44 +15,31 @@ class HomeChatItem extends StatefulWidget {
 
   final Chat chat;
 
-  @override
-  State<HomeChatItem> createState() => _HomeChatItemState();
-}
-
-class _HomeChatItemState extends State<HomeChatItem> {
-  void _onItemTapped(User user) {
-    setState(() {
-      Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (context) => Scaffold(
-            extendBodyBehindAppBar: true,
-            appBar: ProfileAppBar(user: user),
-            body: ProfileBody(user: user),
-          ),
-        ),
-      );
-    });
+  void _onItemTapped(User user, BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (context) => Profile(user: user)),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        if (widget.chat.user == null) {
+        if (chat.user == null) {
           return;
         }
-        _onItemTapped(widget.chat.user!);
+        _onItemTapped(chat.user!, context);
       },
       child: Padding(
         padding: EdgeInsets.symmetric(vertical: 10, horizontal: 12),
         child: Row(
           spacing: 12,
           children: [
-            avatar(widget.chat),
+            avatar(chat),
             ChatItemData(
-              chat: widget.chat,
+              chat: chat,
             ),
-            ChatItemDetails(chat: widget.chat),
+            ChatItemDetails(chat: chat),
           ],
         ),
       ),
@@ -61,6 +48,15 @@ class _HomeChatItemState extends State<HomeChatItem> {
 }
 
 Widget avatar(Chat chat) {
+  final user = chat.user;
+
+  if (user == null && chat.type != .saved) {
+    return Avatar(
+      userName: chat.name,
+      imageUrl: chat.avatarUrl,
+    );
+  }
+
   return switch (chat.type) {
     .saved => Avatar(
       assetName: 'Saved.png',
@@ -71,8 +67,8 @@ Widget avatar(Chat chat) {
       children: [
         Avatar(
           userName: chat.name,
-          imageUrl: chat.user!.avatarUrl,
-          gradient: chat.user!.hasStory ? storyGradient : null,
+          imageUrl: user!.avatarUrl,
+          gradient: user.hasStory ? storyGradient : null,
         ),
         if (chat.user?.isOnline ?? false)
           OnlineDot(top: 38, left: 38, diameter: 8),

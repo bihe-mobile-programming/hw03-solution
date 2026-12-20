@@ -52,23 +52,38 @@ Widget networkAvatar(
   double radius,
   Gradient? gradient,
   double margin,
-  String userName,
+  String? userName,
   Color? profileBackground,
 ) {
   profileBackground = profileBackground ?? primaryWhite;
-  final avatar = CircleAvatar(
-    radius: gradient != null ? radius - margin * 2 : radius,
-    backgroundColor: imageUrl == null ? generateRandomColor() : null,
-    backgroundImage: imageUrl != null ? NetworkImage(imageUrl) : null,
-    child: imageUrl == null
-        ? Text(
-            userName[0],
-            style: TextStyle(
-              color: primaryWhite,
-              fontSize: radius <= 26 ? 18 : 30,
+
+  var diameter = radius * 2;
+
+  final avatar = Container(
+    clipBehavior: Clip.hardEdge,
+    width: gradient != null ? diameter - margin * 4 : diameter,
+    height: gradient != null ? diameter - margin * 4 : diameter,
+    decoration: BoxDecoration(
+      color: imageUrl == null ? generateRandomColor() : null,
+      borderRadius: BorderRadius.circular(100),
+    ),
+    child: imageUrl != null
+        ? Image.network(
+            imageUrl,
+            errorBuilder: (context, error, stackTrace) => Icon(
+              Icons.error,
+              size: 18,
             ),
           )
-        : null,
+        : Center(
+            child: Text(
+              userName != null ? userName[0] : '',
+              style: TextStyle(
+                color: primaryWhite,
+                fontSize: radius <= 26 ? 18 : 30,
+              ),
+            ),
+          ),
   );
 
   if (gradient == null) return avatar;
