@@ -51,58 +51,53 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        AppBar(
-          // primary: false,
-          toolbarHeight: 64,
-          centerTitle: false,
-          titleSpacing: 24,
-          // titleSpacing adds 24 on both sides; 5 more before actions makes 29.
-          actionsPadding: EdgeInsets.only(left: 5),
-          backgroundColor: Colors.white,
-          leadingWidth: 94,
-          leading: StoryAvatars(),
-          title: SizedBox(
-            width: double.infinity,
-            child: Text(
-              title,
-              maxLines: 1,
-              overflow: .ellipsis,
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight(400),
-                color: primaryBlue,
-              ),
+    return AppBar(
+      toolbarHeight: 64,
+      centerTitle: false,
+      titleSpacing: 24,
+      // titleSpacing adds 24 on both sides; 5 more before actions makes 29.
+      actionsPadding: EdgeInsets.only(left: 5),
+      backgroundColor: Colors.white,
+      leadingWidth: 94,
+      leading: StoryAvatars(),
+      title: SizedBox(
+        width: double.infinity,
+        child: Text(
+          title,
+          maxLines: 1,
+          overflow: .ellipsis,
+          style: TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight(400),
+            color: primaryBlue,
+          ),
+        ),
+      ),
+      actions: [
+        SizedBox(
+          width: 48,
+          height: 48,
+          child: IconButton(
+            onPressed: () {},
+            icon: Image.asset(
+              searchIcon,
+              width: 20,
+              height: 20,
             ),
           ),
-          actions: [
-            SizedBox(
-              width: 48,
-              height: 48,
-              child: IconButton(
-                onPressed: () {},
-                icon: Image.asset(
-                  searchIcon,
-                  width: 20,
-                  height: 20,
-                ),
-              ),
+        ),
+        SizedBox(
+          width: 48,
+          height: 48,
+          child: IconButton(
+            onPressed: () {},
+            icon: Image.asset(
+              moreOptions,
+              height: 19,
+              width: 4.5,
             ),
-            SizedBox(
-              width: 48,
-              height: 48,
-              child: IconButton(
-                onPressed: () {},
-                icon: Image.asset(
-                  moreOptions,
-                  height: 19,
-                  width: 4.5,
-                ),
-                iconSize: 20,
-              ),
-            ),
-          ],
+            iconSize: 20,
+          ),
         ),
       ],
     );
@@ -117,7 +112,7 @@ Widget newChatButton() {
   );
 
   return Padding(
-    padding: const EdgeInsets.only(right: 20, bottom: 102),
+    padding: const EdgeInsets.only(bottom: 82),
     child: SizedBox(
       width: 46,
       height: 46,
