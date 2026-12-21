@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:telegram_clone/core/constants/assets.dart';
 import 'package:telegram_clone/core/constants/colors.dart';
 import 'package:telegram_clone/data/sample_data.dart';
 import 'package:telegram_clone/screens/contacts_action_button.dart';
@@ -30,12 +31,12 @@ class Contacts extends StatelessWidget {
                   ContactsActionButton(
                     color: secondryBlue,
                     title: 'Invite Friends',
-                    child: Image.asset('assets/images/invite_friends.png'),
+                    child: Image.asset(inviteFriends),
                   ),
                   ContactsActionButton(
                     color: primaryGreen,
                     title: 'Recent Calls',
-                    child: Image.asset('assets/images/call.png'),
+                    child: Image.asset(callAction),
                   ),
                 ],
               ),
@@ -53,18 +54,19 @@ class Contacts extends StatelessWidget {
         ),
       ),
       floatingActionButton: Padding(
-        padding: const EdgeInsets.only(right: 20, bottom: 102),
+        padding: const EdgeInsets.only(right: 6, bottom: 92),
         child: SizedBox(
           width: 46,
           height: 46,
           child: FloatingActionButton(
+            heroTag: null,
             onPressed: () {},
             shape: CircleBorder(),
             backgroundColor: primaryBlue,
             child: SizedBox(
               width: 21,
               height: 16,
-              child: Image.asset('assets/images/add_contact.png'),
+              child: Image.asset(addContactButton),
             ),
           ),
         ),
@@ -92,7 +94,7 @@ class ContactsAppBar extends StatelessWidget implements PreferredSizeWidget {
           icon: SizedBox(
             width: 20,
             height: 14,
-            child: Image.asset('assets/images/contacts_order.png'),
+            child: Image.asset(contactsSortIcon),
           ),
         ),
       ],
