@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:telegram_clone/core/constants/assets.dart';
 import 'package:telegram_clone/core/constants/colors.dart';
 import 'package:telegram_clone/data/sample_data.dart';
 import 'package:telegram_clone/screens/widgets/home_chat_list.dart';
@@ -34,6 +35,8 @@ class _HomePageState extends State<HomePage> {
       backgroundColor: primaryWhite,
       appBar: HomeAppBar(title: widget.title),
       body: chatBody(_onItemTapped, _selectedIndex),
+      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
+      floatingActionButton: newChatButton(),
     );
   }
 }
@@ -48,78 +51,84 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 52),
-      child: AppBar(
-        primary: false,
-        toolbarHeight: 64,
-        centerTitle: false,
-        titleSpacing: 24,
-        // titleSpacing adds 24 on both sides; 5 more before actions makes 29.
-        actionsPadding: EdgeInsets.only(left: 5),
-        backgroundColor: Colors.white,
-        leadingWidth: 94,
-        leading: StoryAvatars(),
-        title: SizedBox(
-          width: double.infinity,
-          child: Text(
-            title,
-            maxLines: 1,
-            overflow: .ellipsis,
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight(400),
-              color: primaryBlue,
+    return Column(
+      children: [
+        AppBar(
+          // primary: false,
+          toolbarHeight: 64,
+          centerTitle: false,
+          titleSpacing: 24,
+          // titleSpacing adds 24 on both sides; 5 more before actions makes 29.
+          actionsPadding: EdgeInsets.only(left: 5),
+          backgroundColor: Colors.white,
+          leadingWidth: 94,
+          leading: StoryAvatars(),
+          title: SizedBox(
+            width: double.infinity,
+            child: Text(
+              title,
+              maxLines: 1,
+              overflow: .ellipsis,
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight(400),
+                color: primaryBlue,
+              ),
             ),
           ),
+          actions: [
+            SizedBox(
+              width: 48,
+              height: 48,
+              child: IconButton(
+                onPressed: () {},
+                icon: Image.asset(
+                  searchIcon,
+                  width: 20,
+                  height: 20,
+                ),
+              ),
+            ),
+            SizedBox(
+              width: 48,
+              height: 48,
+              child: IconButton(
+                onPressed: () {},
+                icon: Image.asset(
+                  moreOptions,
+                  height: 19,
+                  width: 4.5,
+                ),
+                iconSize: 20,
+              ),
+            ),
+          ],
         ),
-        actions: [
-          SizedBox(
-            width: 48,
-            height: 48,
-            child: IconButton(
-              // padding: EdgeInsets.all(14),
-              onPressed: () {},
-              icon: Image.asset('assets/images/search.png'),
-              iconSize: 20,
-            ),
-          ),
-          SizedBox(
-            width: 48,
-            height: 48,
-            child: IconButton(
-              // padding: EdgeInsets.symmetric(horizontal: 22, vertical: 15),
-              onPressed: () {},
-              icon: Image.asset('assets/images/more.png'),
-              iconSize: 20,
-            ),
-          ),
-        ],
-      ),
+      ],
     );
   }
 }
 
 Widget newChatButton() {
   Widget icon = Image.asset(
-    'assets/images/new_chat.png',
+    newChatButtonImage,
     width: 22,
     height: 22,
   );
 
-  return SizedBox(
-    width: 46,
-    height: 46,
-    child: FloatingActionButton(
-      tooltip: 'Start a chat',
-      backgroundColor: primaryBlue,
-      elevation: 0,
-      shape: CircleBorder(),
-      materialTapTargetSize: .shrinkWrap,
-      onPressed: () {
-        // Add the code for starting a chat here when that screen is ready.
-      },
-      child: Center(child: icon),
+  return Padding(
+    padding: const EdgeInsets.only(right: 20, bottom: 102),
+    child: SizedBox(
+      width: 46,
+      height: 46,
+
+      child: FloatingActionButton(
+        backgroundColor: primaryBlue,
+        shape: CircleBorder(),
+        materialTapTargetSize: .shrinkWrap,
+        onPressed: () {},
+        child: Center(child: icon),
+      ),
     ),
   );
 }
@@ -145,16 +154,16 @@ class StoryAvatars extends StatelessWidget {
               storyPicture(
                 left: 44,
                 avatar: AssetImage(
-                  'assets/images/Pepe.png',
+                  pepeStoryAvatar,
                 ),
               ),
               storyPicture(
                 left: 22,
-                avatar: AssetImage('assets/images/Dog.png'),
+                avatar: AssetImage(dogStoryAvatar),
               ),
               storyPicture(
                 left: 0,
-                avatar: AssetImage('assets/images/Strawberry.png'),
+                avatar: AssetImage(strawberryStoryAvatar),
                 backgroundColor: storyRed,
               ),
             ],

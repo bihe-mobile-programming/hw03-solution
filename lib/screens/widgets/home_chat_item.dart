@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:telegram_clone/core/constants/assets.dart';
 import 'package:telegram_clone/core/constants/colors.dart';
 import 'package:telegram_clone/models/chat.dart';
 import 'package:telegram_clone/models/user.dart';
@@ -59,7 +60,7 @@ Widget avatar(Chat chat) {
 
   return switch (chat.type) {
     .saved => Avatar(
-      assetName: 'Saved.png',
+      assetPath: savedMessagesAvatar,
       userName: '',
     ),
 
@@ -128,7 +129,7 @@ Row chatItemTitle(Chat chat) {
               ? SizedBox(
                   width: 12,
                   height: 12,
-                  child: Image.asset('assets/images/premium_status.png'),
+                  child: Image.asset(premiumStarBadge),
                 )
               : SizedBox(),
         ),
@@ -139,7 +140,7 @@ Row chatItemTitle(Chat chat) {
               ? SizedBox(
                   width: 12,
                   height: 12,
-                  child: Image.asset('assets/images/blue_check.png'),
+                  child: Image.asset(verifiedBadge),
                 )
               : SizedBox(),
         ),
@@ -150,7 +151,7 @@ Row chatItemTitle(Chat chat) {
               child: SizedBox(
                 width: 9,
                 height: 10,
-                child: Image.asset('assets/images/muted.png'),
+                child: Image.asset(mutedChat),
               ),
             )
           : SizedBox(),
@@ -257,7 +258,7 @@ Widget chatItemTime(Chat chat) {
           child: SizedBox(
             width: 16,
             height: 8,
-            child: Image.asset('assets/images/seen.png'),
+            child: Image.asset(readReceipt),
           ),
         ),
       if (chat.isPinned)
@@ -267,9 +268,7 @@ Widget chatItemTime(Chat chat) {
             width: 10,
             height: 10,
             child: Image.asset(
-              chat.isMuted
-                  ? 'assets/images/muted_pin.png'
-                  : 'assets/images/unmuted_pin.png',
+              chat.isMuted ? mutedPinnedChat : unmutedPinnedChat,
             ),
           ),
         ),

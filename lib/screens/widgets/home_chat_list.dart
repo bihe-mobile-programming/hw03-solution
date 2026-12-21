@@ -9,11 +9,9 @@ class ChatList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: ListView.builder(
-        itemCount: chats.length,
-        itemBuilder: (context, index) => HomeChatItem(chat: chats[index]),
-      ),
+    return ListView.builder(
+      itemCount: chats.length,
+      itemBuilder: (context, index) => HomeChatItem(chat: chats[index]),
     );
   }
 }
