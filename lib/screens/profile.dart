@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:telegram_clone/core/constants/assets.dart';
 import 'package:telegram_clone/data/sample_data.dart';
 import 'package:telegram_clone/models/user.dart';
 import 'package:telegram_clone/widgets/avatar.dart';
@@ -99,14 +100,14 @@ class ProfileAppBar extends StatelessWidget implements PreferredSizeWidget {
         leading: isMe
             ? Padding(
                 padding: EdgeInsets.only(left: 6),
-                child: profileIcon('assets/images/scan.png'),
+                child: profileIcon(scanQrCode),
               )
             : Padding(
                 padding: EdgeInsets.only(left: 6),
-                child: profileBackIcon('assets/images/back.png', context),
+                child: profileBackIcon(backArrow, context),
               ),
         actionsPadding: EdgeInsets.only(right: 6),
-        actions: [profileIcon('assets/images/more_profile.png')],
+        actions: [profileIcon(profileMoreOptions)],
       ),
     );
   }
@@ -155,7 +156,7 @@ Widget profileHeader(User user, bool isMe) {
             top: -5,
             height: profileHeaderHeight,
             child: Image.asset(
-              'assets/images/profile_background.png',
+              profileHeaderBackground,
               // Cover the header on screens wider than the picture.
               fit: .cover,
             ),
@@ -226,7 +227,7 @@ Widget profileSummary(User user) {
                 width: 18,
                 height: 18,
                 child: Image.asset(
-                  'assets/images/premium_status_profile.png',
+                  profilePremiumBadge,
                 ),
               ),
             ),
@@ -249,15 +250,15 @@ Widget profileActions(User user, bool isME) {
     spacing: 8,
     children: [
       if (isME) ...[
-        profileButton('assets/images/set_photo.png', 'Set Photo', 21, 23),
-        profileButton('assets/images/edit.png', 'Edit Info', 16, 16),
-        profileButton('assets/images/settings_profile.png', 'Settings', 21, 20),
+        profileButton(setProfilePhoto, 'Set Photo', 21, 23),
+        profileButton(editProfile, 'Edit Info', 16, 16),
+        profileButton(profileSettings, 'Settings', 21, 20),
       ],
       if (user.id != 0) ...[
-        profileButton('assets/images/message.png', 'Message', 20, 20),
-        profileButton('assets/images/notification.png', 'Mute', 20, 18),
-        profileButton('assets/images/call.png', 'Call', 20, 20),
-        profileButton('assets/images/gift.png', 'Gift', 21, 20),
+        profileButton(messageAction, 'Message', 20, 20),
+        profileButton(muteNotifications, 'Mute', 20, 18),
+        profileButton(callAction, 'Call', 20, 20),
+        profileButton(giftAction, 'Gift', 21, 20),
       ],
     ],
   );

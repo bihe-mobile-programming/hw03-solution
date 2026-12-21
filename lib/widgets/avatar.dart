@@ -8,7 +8,7 @@ class Avatar extends StatelessWidget {
     super.key,
     this.imageUrl,
     this.radius = 26,
-    this.assetName,
+    this.assetPath,
     this.margin = 2,
     this.gradient,
     required this.userName,
@@ -18,15 +18,15 @@ class Avatar extends StatelessWidget {
   final String? imageUrl;
   final double radius;
   final double margin;
-  final String? assetName;
+  final String? assetPath;
   final Gradient? gradient;
   final String userName;
   final Color? profileBackground;
 
   @override
   Widget build(BuildContext context) {
-    if (assetName != null) {
-      return assetAvatar(radius, assetName!);
+    if (assetPath != null) {
+      return assetAvatar(radius, assetPath!);
     }
 
     return networkAvatar(
@@ -40,10 +40,10 @@ class Avatar extends StatelessWidget {
   }
 }
 
-Widget assetAvatar(double radius, String assetName) {
+Widget assetAvatar(double radius, String assetPath) {
   return CircleAvatar(
     radius: radius,
-    backgroundImage: AssetImage('assets/images/$assetName'),
+    backgroundImage: AssetImage(assetPath),
   );
 }
 
@@ -72,7 +72,7 @@ Widget networkAvatar(
             imageUrl,
             errorBuilder: (context, error, stackTrace) => Icon(
               Icons.error,
-              size: 18,
+              size: 28,
             ),
           )
         : Center(

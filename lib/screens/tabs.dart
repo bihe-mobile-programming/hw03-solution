@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:telegram_clone/core/constants/assets.dart';
 import 'package:telegram_clone/core/constants/colors.dart';
 import 'package:telegram_clone/data/sample_data.dart';
 import 'package:telegram_clone/models/user.dart';
@@ -36,8 +37,8 @@ class _TabsState extends State<Tabs> {
         child: Container(
           padding: EdgeInsets.symmetric(vertical: 2, horizontal: 1),
           child: _selectedIndex == 0
-              ? Image.asset('assets/images/chats_selected.png')
-              : Image.asset('assets/images/chats.png'),
+              ? Image.asset(chatsTabSelected)
+              : Image.asset(chatsTab),
         ),
       ),
       BottomNavBarItem(
@@ -47,8 +48,8 @@ class _TabsState extends State<Tabs> {
         child: Container(
           padding: EdgeInsets.all(2),
           child: _selectedIndex == 1
-              ? Image.asset('assets/images/contacts_selected.png')
-              : Image.asset('assets/images/contacts.png'),
+              ? Image.asset(contactsTabSelected)
+              : Image.asset(contactsTab),
         ),
       ),
       BottomNavBarItem(
@@ -58,8 +59,8 @@ class _TabsState extends State<Tabs> {
         child: Container(
           padding: EdgeInsets.all(2),
           child: _selectedIndex == 2
-              ? Image.asset('assets/images/settings_selected.png')
-              : Image.asset('assets/images/settings.png'),
+              ? Image.asset(settingsTabSelected)
+              : Image.asset(settingsTab),
         ),
       ),
       BottomNavBarItem(
