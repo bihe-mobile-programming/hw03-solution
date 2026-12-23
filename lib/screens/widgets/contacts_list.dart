@@ -10,6 +10,15 @@ class ContactsList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (users.isEmpty) {
+      return const Center(
+        child: Text(
+          'The contact list is empty',
+          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+        ),
+      );
+    }
+
     return ListView(
       children: [
         Padding(

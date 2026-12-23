@@ -379,6 +379,15 @@ Widget tabBar(ValueChanged<int> onItemTapped, int selectedIndex) {
 }
 
 Widget postsGrid(User user, bool isMe) {
+  if (user.posts.isEmpty) {
+    return const Center(
+      child: Text(
+        'The posts list is empty',
+        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+      ),
+    );
+  }
+
   return Container(
     clipBehavior: .antiAlias,
     decoration: BoxDecoration(

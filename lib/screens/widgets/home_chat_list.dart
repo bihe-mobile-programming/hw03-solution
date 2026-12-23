@@ -9,6 +9,15 @@ class ChatList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (chats.isEmpty) {
+      return const Center(
+        child: Text(
+          'The chat list is empty',
+          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+        ),
+      );
+    }
+
     return ListView.builder(
       itemCount: chats.length,
       itemBuilder: (context, index) => HomeChatItem(chat: chats[index]),
