@@ -1,40 +1,42 @@
-# Homework 02 - Telegram screens
+# Telegram Clone - Flutter Homework Solution
 
-This is the solution for Homework 02. It builds two screens from the Telegram
-Figma design: the chat list and the profile.
+This project is a student solution for a Flutter homework assignment based on Telegram screen designs. It brings the chat list, contacts, profile, and settings screens together in one app.
 
-The two screens are not connected yet. You will connect them in a later
-assignment. For now, each screen has its own `main` method.
+## What the app includes
+
+- **Chats** shows a Telegram-style chat list with saved messages, private chats, and a bot chat. Rows can show avatars, message previews, unread counts, pinned and muted indicators, and read receipts.
+- **Contacts** shows the sample users. Selecting a contact opens that person's profile.
+- **Profile** shows profile details and actions. The profile checks whether the displayed user is the current sample user by comparing their IDs with `getMe()`. Other users also have Posts, Gifts, Media, Files, and Music tabs.
+- **Settings** is a placeholder screen.
+- **Bottom navigation** switches between Chats, Contacts, Settings, and the current user's Profile.
+
+The chat list also has All Chats, Groups, Work, and Bots tabs. All Chats displays the sample chat rows. Groups, Work, and Bots currently display placeholder content.
 
 ## Run the app
 
-Run the chat list:
+From the project root, run:
 
 ```bash
+flutter pub get
 flutter run
 ```
 
-Run the profile screen:
+`lib/main.dart` is the app entry point.
 
-```bash
-flutter run -t lib/profile.dart
-```
+## Project files
 
-## Files
+- `lib/main.dart` starts the app.
+- `lib/screens/tabs.dart` connects the main screens to the bottom navigation bar.
+- `lib/screens/home.dart`, `contacts.dart`, `profile.dart`, and `settings.dart` contain the main screens.
+- `lib/screens/widgets/` contains widgets used by the chat and contacts screens.
+- `lib/widgets/` contains reusable UI widgets such as avatars, badges, tab bars, and the bottom navigation bar.
+- `lib/models/` contains the `User` and `Chat` models.
+- `lib/data/sample_data.dart` provides the sample users and chats used by the screens.
+- `lib/core/constants/` contains shared colors and asset paths.
+- `assets/images/` contains the bundled screen icons and illustrations.
 
-- `lib/main.dart` - the chat list screen.
-- `lib/profile.dart` - the profile screen.
-- `lib/colors.dart` - the colours from the Figma design. Both screens use
-  them.
+## Assignment scope
 
-The bottom navigation bar is in both screen files on purpose. It will move
-to one place when the screens are connected.
+The app uses local sample data and does not include authentication, a backend, or real messaging. Profile photos and post images use remote URLs and need an internet connection. Some design controls, such as search and action buttons, are visual placeholders and do not have behavior yet.
 
-## Run the tests
-
-```bash
-flutter test
-```
-
-The tests build each screen at the Figma size (412 x 917) and check that the
-main text is on the screen.
+The `test/widget_test.dart` file is currently empty, so project-specific automated tests have not been added yet.
