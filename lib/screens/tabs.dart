@@ -117,7 +117,7 @@ class _TabsState extends State<Tabs> {
       body: IndexedStack(
         index: _selectedIndex,
         children: [
-          HomePage(title: 'Telegram'),
+          Home(title: 'Telegram'),
           Contacts(),
           Settings(),
           Profile(user: currentUser),

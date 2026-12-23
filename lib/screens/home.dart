@@ -8,8 +8,8 @@ import 'package:telegram_clone/widgets/custom_placeholder.dart';
 import 'package:telegram_clone/widgets/tab_bar.dart';
 import 'package:telegram_clone/widgets/tab_bar_item.dart';
 
-class HomePage extends StatefulWidget {
-  const HomePage({
+class Home extends StatefulWidget {
+  const Home({
     super.key,
     required this.title,
   });
@@ -17,10 +17,10 @@ class HomePage extends StatefulWidget {
   final String title;
 
   @override
-  State<HomePage> createState() => _HomePageState();
+  State<Home> createState() => _HomeState();
 }
 
-class _HomePageState extends State<HomePage> {
+class _HomeState extends State<Home> {
   int _selectedIndex = 0;
 
   void _onItemTapped(int index) {
