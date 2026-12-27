@@ -4,24 +4,24 @@ import 'package:telegram_clone/core/constants/colors.dart';
 class BottomNavBarItem extends StatelessWidget {
   const BottomNavBarItem({
     super.key,
-    this.isSelected = false,
-    required this.child,
     required this.title,
-    required this.isProfile,
-    this.onItemTapped,
+    required this.isSelected,
+    required this.onTap,
+    this.isProfile = false,
+    required this.child,
   });
 
-  final Widget child;
-  final bool isSelected;
   final String title;
+  final bool isSelected;
+  final VoidCallback onTap;
   final bool isProfile;
-  final VoidCallback? onItemTapped;
+  final Widget child;
 
   @override
   Widget build(BuildContext context) {
     return Flexible(
       child: InkWell(
-        onTap: onItemTapped,
+        onTap: onTap,
         child: Container(
           width: 80,
           height: 48,
@@ -44,7 +44,7 @@ class BottomNavBarItem extends StatelessWidget {
                 title,
                 style: TextStyle(
                   color: isSelected ? primaryBlue : null,
-                  fontWeight: isSelected ? FontWeight(700) : FontWeight(500),
+                  fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                   fontSize: 11,
                   height: 1,
                 ),

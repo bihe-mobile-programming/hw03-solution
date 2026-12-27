@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:telegram_clone/core/constants/assets.dart';
 import 'package:telegram_clone/core/constants/colors.dart';
 import 'package:telegram_clone/data/sample_data.dart';
-import 'package:telegram_clone/screens/contacts_action_button.dart';
 import 'package:telegram_clone/screens/widgets/contacts_list.dart';
 
 class Contacts extends StatelessWidget {
@@ -14,7 +13,7 @@ class Contacts extends StatelessWidget {
       backgroundColor: secondaryWhite,
       appBar: ContactsAppBar(),
       body: Padding(
-        padding: EdgeInsetsGeometry.only(top: 7, left: 14, right: 14),
+        padding: EdgeInsets.only(top: 7, left: 14, right: 14),
         child: Column(
           mainAxisSize: .min,
           spacing: 18,
@@ -28,15 +27,15 @@ class Contacts extends StatelessWidget {
               child: Column(
                 spacing: 18,
                 children: [
-                  ContactsActionButton(
-                    color: secondryBlue,
-                    title: 'Invite Friends',
-                    child: Image.asset(inviteFriends),
+                  contactsActionButton(
+                    inviteFriends,
+                    'Invite Friends',
+                    secondaryBlue,
                   ),
-                  ContactsActionButton(
-                    color: primaryGreen,
-                    title: 'Recent Calls',
-                    child: Image.asset(callAction),
+                  contactsActionButton(
+                    callAction,
+                    'Recent Calls',
+                    primaryGreen,
                   ),
                 ],
               ),
@@ -100,4 +99,33 @@ class ContactsAppBar extends StatelessWidget implements PreferredSizeWidget {
       ],
     );
   }
+}
+
+// One row above the contacts: a coloured icon and a title.
+Widget contactsActionButton(String iconPath, String title, Color color) {
+  return InkWell(
+    onTap: () {},
+    child: Row(
+      spacing: 18,
+      children: [
+        Container(
+          width: 28,
+          height: 28,
+          padding: EdgeInsets.all(6),
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Image.asset(iconPath),
+        ),
+        Text(
+          title,
+          style: TextStyle(
+            fontSize: 16,
+            height: 1.3,
+          ),
+        ),
+      ],
+    ),
+  );
 }

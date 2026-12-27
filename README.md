@@ -1,6 +1,6 @@
-# Telegram Clone - Flutter Homework Solution
+# Telegram Clone - Assignment 03 Solution
 
-This project is a student solution for a Flutter homework assignment based on Telegram screen designs. It brings the chat list, contacts, profile, and settings screens together in one app.
+This is the official solution for Assignment 03, based on Telegram screen designs. It brings the chat list, contacts, profile, and settings screens together in one app.
 
 ## What the app includes
 
@@ -23,6 +23,14 @@ flutter run
 
 `lib/main.dart` is the app entry point.
 
+This repository includes only the `android/` folder. To run the app on iOS or the web, first run this command from the project root:
+
+```bash
+flutter create .
+```
+
+The command also adds a sample `test/widget_test.dart`. Delete that file, because it tests a different app and fails here.
+
 ## Project files
 
 - `lib/main.dart` starts the app.
@@ -38,5 +46,3 @@ flutter run
 ## Assignment scope
 
 The app uses local sample data and does not include authentication, a backend, or real messaging. Profile photos and post images use remote URLs and need an internet connection. Some design controls, such as search and action buttons, are visual placeholders and do not have behavior yet.
-
-The `test/widget_test.dart` file is currently empty, so project-specific automated tests have not been added yet.

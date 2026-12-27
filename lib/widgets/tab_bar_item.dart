@@ -6,17 +6,17 @@ class TabBarItem extends StatelessWidget {
   const TabBarItem({
     super.key,
     required this.title,
+    required this.isSelected,
+    required this.onTap,
     this.unreadCount,
-    required this.isMuted,
-    this.onTap,
-    this.isSelected = false,
+    this.isMuted = false,
   });
 
-  final bool isSelected;
   final String title;
+  final bool isSelected;
+  final VoidCallback onTap;
   final int? unreadCount;
   final bool isMuted;
-  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +39,7 @@ class TabBarItem extends StatelessWidget {
                   title,
                   style: TextStyle(
                     color: isSelected ? primaryBlue : primaryGrey,
-                    fontWeight: FontWeight(500),
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
                 SizedBox(width: 4),

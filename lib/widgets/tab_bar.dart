@@ -1,24 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:telegram_clone/core/constants/colors.dart';
-import 'package:telegram_clone/widgets/tab_bar_item.dart';
 
 class TelegramTabBar extends StatelessWidget {
   const TelegramTabBar({
     super.key,
     required this.height,
-    required this.tabBarItems,
+    required this.items,
     required this.horizontalMargin,
     required this.verticalMargin,
-    required this.onItemTapped,
-    required this.selectedIndex,
   });
 
   final double horizontalMargin;
   final double verticalMargin;
   final double height;
-  final int selectedIndex;
-  final List<TabBarItem> tabBarItems;
-  final ValueChanged<int> onItemTapped;
+  final List<Widget> items;
 
   @override
   Widget build(BuildContext context) {
@@ -39,18 +34,7 @@ class TelegramTabBar extends StatelessWidget {
           ),
         ],
       ),
-      child: Row(
-        children: [
-          for (int i = 0; i < tabBarItems.length; i++)
-            TabBarItem(
-              isSelected: selectedIndex == i,
-              title: tabBarItems[i].title,
-              isMuted: tabBarItems[i].isMuted,
-              unreadCount: tabBarItems[i].unreadCount,
-              onTap: () => onItemTapped(i),
-            ),
-        ],
-      ),
+      child: Row(children: items),
     );
   }
 }

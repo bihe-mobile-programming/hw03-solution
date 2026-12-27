@@ -8,7 +8,7 @@ const primaryWhite = Color(0xFFFFFFFF);
 const primaryGrey = Color(0xFF82868A);
 const primaryGreen = Color(0xFF29B535);
 
-const secondryBlue = Color(0xFF158AE2);
+const secondaryBlue = Color(0xFF158AE2);
 const secondaryGrey = Color(0xFFE6E7E8);
 const secondaryWhite = Color(0xFFF0F0F0);
 
