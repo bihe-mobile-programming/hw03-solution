@@ -26,21 +26,20 @@ class HomeChatItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        if (chat.user == null) {
+        final user = chat.user;
+        if (user == null) {
           return;
         }
-        _onItemTapped(chat.user!, context);
+        _onItemTapped(user, context);
       },
       child: Padding(
         padding: EdgeInsets.symmetric(vertical: 10, horizontal: 12),
         child: Row(
           spacing: 12,
           children: [
-            avatar(chat),
-            ChatItemData(
-              chat: chat,
-            ),
-            ChatItemDetails(chat: chat),
+            chatAvatar(chat),
+            chatItemData(chat),
+            chatItemDetails(chat),
           ],
         ),
       ),
@@ -48,61 +47,41 @@ class HomeChatItem extends StatelessWidget {
   }
 }
 
-Widget avatar(Chat chat) {
+Widget chatAvatar(Chat chat) {
+  if (chat.type == .saved) {
+    return Avatar(assetPath: savedMessagesAvatar, userName: '');
+  }
+
   final user = chat.user;
 
-  if (user == null && chat.type != .saved) {
-    return Avatar(
-      userName: chat.name,
-      imageUrl: chat.avatarUrl,
-    );
+  // A bot has no user, so its picture comes from the chat.
+  if (user == null) {
+    return Avatar(userName: chat.name, imageUrl: chat.avatarUrl);
   }
 
-  return switch (chat.type) {
-    .saved => Avatar(
-      assetPath: savedMessagesAvatar,
-      userName: '',
-    ),
-
-    .private => Stack(
-      children: [
-        Avatar(
-          userName: chat.name,
-          imageUrl: user!.avatarUrl,
-          gradient: user.hasStory ? storyGradient : null,
-        ),
-        if (chat.user?.isOnline ?? false)
-          OnlineDot(top: 38, left: 38, diameter: 8),
-      ],
-    ),
-
-    .bot => Avatar(
-      userName: chat.name,
-      imageUrl: chat.avatarUrl,
-    ),
-  };
+  return Stack(
+    children: [
+      Avatar(
+        userName: user.name,
+        imageUrl: user.avatarUrl,
+        gradient: user.hasStory ? storyGradient : null,
+      ),
+      if (user.isOnline) OnlineDot(top: 39.5, left: 39.5, diameter: 8),
+    ],
+  );
 }
 
-class ChatItemData extends StatelessWidget {
-  const ChatItemData({
-    super.key,
-    required this.chat,
-  });
-
-  final Chat chat;
-
-  @override
-  Widget build(BuildContext context) {
-    return Expanded(
-      child: Column(
-        children: [
-          chatItemTitle(chat),
-          SizedBox(height: 6),
-          chatItemMessage(chat),
-        ],
-      ),
-    );
-  }
+// The middle of the row: the name above the last message.
+Widget chatItemData(Chat chat) {
+  return Expanded(
+    child: Column(
+      children: [
+        chatItemTitle(chat),
+        SizedBox(height: 6),
+        chatItemMessage(chat),
+      ],
+    ),
+  );
 }
 
 Row chatItemTitle(Chat chat) {
@@ -118,14 +97,14 @@ Row chatItemTitle(Chat chat) {
           style: TextStyle(
             fontSize: 15,
             height: 1.2,
-            fontWeight: FontWeight(500),
+            fontWeight: FontWeight.w500,
           ),
         ),
       ),
       switch (chat.type) {
         .private => Padding(
           padding: EdgeInsets.only(left: 4),
-          child: chat.user!.isPremium
+          child: chat.user?.isPremium ?? false
               ? SizedBox(
                   width: 12,
                   height: 12,
@@ -194,7 +173,7 @@ Row chatItemMessage(Chat chat) {
           style: TextStyle(
             fontSize: 15,
             height: 1.2,
-            fontWeight: FontWeight(400),
+            fontWeight: FontWeight.w400,
             color: chat.filePreviewUrl != null ? primaryBlue : primaryGrey,
           ),
         ),
@@ -203,43 +182,34 @@ Row chatItemMessage(Chat chat) {
   );
 }
 
-class ChatItemDetails extends StatelessWidget {
-  const ChatItemDetails({
-    super.key,
-    required this.chat,
-  });
-
-  final Chat chat;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: .end,
-      children: [
-        chatItemTime(chat),
-        SizedBox(height: 10),
-        Row(
-          mainAxisSize: .min,
-          children: [
-            if (chat.type == .bot)
-              Padding(
-                padding: EdgeInsets.only(right: chat.unreadCount != 0 ? 6 : 0),
-                child: openButton(),
-              ),
-            if (chat.unreadCount != 0)
-              UnreadBadge(
-                count: chat.unreadCount,
-                height: 20,
-                horizontalPadding: 6,
-                fontSize: 13,
-                lineHeight: 1.1,
-                color: primaryBlue,
-              ),
-          ],
-        ),
-      ],
-    );
-  }
+// The right of the row: the time above the Open button and unread badge.
+Widget chatItemDetails(Chat chat) {
+  return Column(
+    crossAxisAlignment: .end,
+    children: [
+      chatItemTime(chat),
+      SizedBox(height: 10),
+      Row(
+        mainAxisSize: .min,
+        children: [
+          if (chat.type == .bot)
+            Padding(
+              padding: EdgeInsets.only(right: chat.unreadCount != 0 ? 6 : 0),
+              child: openButton(),
+            ),
+          if (chat.unreadCount != 0)
+            UnreadBadge(
+              count: chat.unreadCount,
+              height: 20,
+              horizontalPadding: 6,
+              fontSize: 13,
+              lineHeight: 1.1,
+              color: primaryBlue,
+            ),
+        ],
+      ),
+    ],
+  );
 }
 
 // The time of the last message, with the read ticks and the pin icon.
@@ -298,17 +268,15 @@ Widget chatItemTime(Chat chat) {
 
 // The "Open" button of a bot chat.
 Widget openButton() {
-  return InkWell(
-    child: Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(14),
-        color: primaryBlue,
-      ),
-      padding: EdgeInsets.symmetric(vertical: 6, horizontal: 13),
-      child: Text(
-        'Open',
-        style: TextStyle(fontSize: 14, height: 1.1, color: Colors.white),
-      ),
+  return Container(
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(14),
+      color: primaryBlue,
+    ),
+    padding: EdgeInsets.symmetric(vertical: 6, horizontal: 13),
+    child: Text(
+      'Open',
+      style: TextStyle(fontSize: 14, height: 1.1, color: Colors.white),
     ),
   );
 }

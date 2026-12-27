@@ -8,7 +8,7 @@ const primaryWhite = Color(0xFFFFFFFF);
 const primaryGrey = Color(0xFF82868A);
 const primaryGreen = Color(0xFF29B535);
 
-const secondryBlue = Color(0xFF158AE2);
+const secondaryBlue = Color(0xFF158AE2);
 const secondaryGrey = Color(0xFFE6E7E8);
 const secondaryWhite = Color(0xFFF0F0F0);
 
@@ -26,6 +26,18 @@ const storyGradient = LinearGradient(
   begin: Alignment.topCenter,
   end: Alignment.bottomCenter,
 );
+
+// Backgrounds for avatars without a picture.
+// They are all dark enough for a white letter.
+const avatarColors = [
+  Colors.red,
+  Colors.pink,
+  Colors.purple,
+  Colors.deepPurple,
+  Colors.indigo,
+  Colors.teal,
+  Colors.brown,
+];
 
 // Profile screen.
 const profileActionButtonBackground = Color(0x26FFFFFF);

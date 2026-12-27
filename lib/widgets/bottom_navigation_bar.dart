@@ -1,18 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:telegram_clone/core/constants/colors.dart';
-import 'package:telegram_clone/widgets/bottom_navigation_bar_item.dart';
 
 class CustomBottomNavigationBar extends StatelessWidget {
   const CustomBottomNavigationBar({
     super.key,
-    required this.selectedIndex,
-    required this.onItemTapped,
-    required this.navBarItems,
+    required this.items,
   });
 
-  final int selectedIndex;
-  final ValueChanged<int> onItemTapped;
-  final List<BottomNavBarItem> navBarItems;
+  final List<Widget> items;
 
   @override
   Widget build(BuildContext context) {
@@ -27,18 +22,7 @@ class CustomBottomNavigationBar extends StatelessWidget {
       ),
       child: Padding(
         padding: EdgeInsets.all(4),
-        child: Row(
-          children: [
-            for (int i = 0; i < navBarItems.length; i++)
-              BottomNavBarItem(
-                isSelected: selectedIndex == i,
-                title: navBarItems[i].title,
-                isProfile: navBarItems[i].isProfile,
-                onItemTapped: () => onItemTapped(i),
-                child: navBarItems[i].child,
-              ),
-          ],
-        ),
+        child: Row(children: items),
       ),
     );
   }

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:telegram_clone/core/constants/colors.dart';
-import 'package:telegram_clone/core/utils/random_color.dart';
 import 'package:telegram_clone/widgets/circle.dart';
 
 class Avatar extends StatelessWidget {
@@ -11,6 +10,7 @@ class Avatar extends StatelessWidget {
     this.assetPath,
     this.margin = 2,
     this.gradient,
+    this.ringColor,
     required this.userName,
     this.profileBackground,
   });
@@ -19,7 +19,9 @@ class Avatar extends StatelessWidget {
   final double radius;
   final double margin;
   final String? assetPath;
+  // The ring around the picture: a gradient or one plain colour.
   final Gradient? gradient;
+  final Color? ringColor;
   final String userName;
   final Color? profileBackground;
 
@@ -33,6 +35,7 @@ class Avatar extends StatelessWidget {
       imageUrl,
       radius,
       gradient,
+      ringColor,
       margin,
       userName,
       profileBackground,
@@ -51,20 +54,26 @@ Widget networkAvatar(
   String? imageUrl,
   double radius,
   Gradient? gradient,
+  Color? ringColor,
   double margin,
-  String? userName,
+  String userName,
   Color? profileBackground,
 ) {
   profileBackground = profileBackground ?? primaryWhite;
 
-  var diameter = radius * 2;
+  final hasRing = gradient != null || ringColor != null;
+  final diameter = radius * 2;
+  final pictureSize = hasRing ? diameter - margin * 4 : diameter;
 
   final avatar = Container(
     clipBehavior: Clip.hardEdge,
-    width: gradient != null ? diameter - margin * 4 : diameter,
-    height: gradient != null ? diameter - margin * 4 : diameter,
+    width: pictureSize,
+    height: pictureSize,
     decoration: BoxDecoration(
-      color: imageUrl == null ? generateRandomColor() : null,
+      // The colour depends on the name, so it stays the same on every rebuild.
+      color: imageUrl == null
+          ? avatarColors[userName.length % avatarColors.length]
+          : null,
       borderRadius: BorderRadius.circular(100),
     ),
     child: imageUrl != null
@@ -77,7 +86,7 @@ Widget networkAvatar(
           )
         : Center(
             child: Text(
-              userName != null ? userName[0] : '',
+              userName.isEmpty ? '' : userName[0],
               style: TextStyle(
                 color: primaryWhite,
                 fontSize: radius <= 26 ? 18 : 30,
@@ -86,10 +95,11 @@ Widget networkAvatar(
           ),
   );
 
-  if (gradient == null) return avatar;
+  if (!hasRing) return avatar;
 
   return Circle(
     radius: radius,
+    color: ringColor,
     gradient: gradient,
     child: Circle(
       radius: radius - margin,

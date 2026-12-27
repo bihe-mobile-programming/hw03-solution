@@ -59,7 +59,7 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
       actionsPadding: EdgeInsets.only(left: 5),
       backgroundColor: Colors.white,
       leadingWidth: 94,
-      leading: StoryAvatars(),
+      leading: storyAvatars(),
       title: SizedBox(
         width: double.infinity,
         child: Text(
@@ -68,7 +68,7 @@ class HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
           overflow: .ellipsis,
           style: TextStyle(
             fontSize: 20,
-            fontWeight: FontWeight(400),
+            fontWeight: FontWeight.w400,
             color: primaryBlue,
           ),
         ),
@@ -128,45 +128,37 @@ Widget newChatButton() {
   );
 }
 
-class StoryAvatars extends StatelessWidget {
-  const StoryAvatars({
-    super.key,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: SizedBox(
-        width: 76,
-        height: 32,
-        child: InkWell(
-          child: Stack(
-            children: [
-              // The three rings go first, so every picture is drawn above them.
-              storyRing(left: 44, gradient: storyGradient),
-              storyRing(left: 22, gradient: storyGradient),
-              storyRing(left: 0, color: storyRed),
-              storyPicture(
-                left: 44,
-                avatar: AssetImage(
-                  pepeStoryAvatar,
-                ),
-              ),
-              storyPicture(
-                left: 22,
-                avatar: AssetImage(dogStoryAvatar),
-              ),
-              storyPicture(
-                left: 0,
-                avatar: AssetImage(strawberryStoryAvatar),
-                backgroundColor: storyRed,
-              ),
-            ],
+// The three overlapping story pictures at the left of the app bar.
+Widget storyAvatars() {
+  return Center(
+    child: SizedBox(
+      width: 76,
+      height: 32,
+      child: Stack(
+        children: [
+          // The three rings go first, so every picture is drawn above them.
+          storyRing(left: 44, gradient: storyGradient),
+          storyRing(left: 22, gradient: storyGradient),
+          storyRing(left: 0, color: storyRed),
+          storyPicture(
+            left: 44,
+            avatar: AssetImage(
+              pepeStoryAvatar,
+            ),
           ),
-        ),
+          storyPicture(
+            left: 22,
+            avatar: AssetImage(dogStoryAvatar),
+          ),
+          storyPicture(
+            left: 0,
+            avatar: AssetImage(strawberryStoryAvatar),
+            backgroundColor: storyRed,
+          ),
+        ],
       ),
-    );
-  }
+    ),
+  );
 }
 
 // The coloured ring around one story picture.
@@ -199,30 +191,37 @@ Widget storyPicture({
 }
 
 Widget chatBody(ValueChanged<int> onItemTapped, int selectedIndex) {
-  List<TabBarItem> tabBarItems = [
-    TabBarItem(title: 'All Chats', isMuted: false),
-    TabBarItem(
-      title: 'Groups',
-      isMuted: true,
-      unreadCount: 6,
-    ),
-    TabBarItem(
-      title: 'WORK',
-      isMuted: false,
-      unreadCount: 2,
-    ),
-    TabBarItem(title: 'BOTS', isMuted: false),
-  ];
-
   return Column(
     children: [
       TelegramTabBar(
-        onItemTapped: onItemTapped,
-        selectedIndex: selectedIndex,
         verticalMargin: 8,
         horizontalMargin: 12,
         height: 36,
-        tabBarItems: tabBarItems,
+        items: [
+          TabBarItem(
+            title: 'All Chats',
+            isSelected: selectedIndex == 0,
+            onTap: () => onItemTapped(0),
+          ),
+          TabBarItem(
+            title: 'Groups',
+            isSelected: selectedIndex == 1,
+            onTap: () => onItemTapped(1),
+            unreadCount: 6,
+            isMuted: true,
+          ),
+          TabBarItem(
+            title: 'WORK',
+            isSelected: selectedIndex == 2,
+            onTap: () => onItemTapped(2),
+            unreadCount: 2,
+          ),
+          TabBarItem(
+            title: 'BOTS',
+            isSelected: selectedIndex == 3,
+            onTap: () => onItemTapped(3),
+          ),
+        ],
       ),
       Expanded(
         child: IndexedStack(

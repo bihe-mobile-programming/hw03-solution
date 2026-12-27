@@ -19,6 +19,9 @@ class ChatList extends StatelessWidget {
     }
 
     return ListView.builder(
+      // Space for the bottom bar and the new chat button,
+      // so they do not cover the last chat.
+      padding: EdgeInsets.only(bottom: 160),
       itemCount: chats.length,
       itemBuilder: (context, index) => HomeChatItem(chat: chats[index]),
     );

@@ -54,7 +54,7 @@ class _ProfileState extends State<Profile> {
               child: IndexedStack(
                 index: _selectedIndex,
                 children: [
-                  postsGrid(widget.user, _isMe),
+                  postsGrid(widget.user),
                   CustomPlaceholder(body: 'Gifts', fontSize: 50),
                   CustomPlaceholder(body: 'Media', fontSize: 50),
                   CustomPlaceholder(body: 'Files', fontSize: 50),
@@ -171,7 +171,7 @@ Widget profileHeader(User user, bool isMe) {
           left: 14,
           right: 14,
           bottom: 16,
-          child: profileActions(user, isMe),
+          child: profileActions(isMe),
         ),
       ],
     ),
@@ -197,11 +197,7 @@ Widget profileSummary(User user) {
             imageUrl: user.avatarUrl,
             margin: 3,
             profileBackground: profileBackground,
-            gradient: user.hasStory
-                ? LinearGradient(
-                    colors: [primaryWhite, primaryWhite],
-                  )
-                : null,
+            ringColor: user.hasStory ? primaryWhite : null,
           ),
         ),
       ),
@@ -214,7 +210,7 @@ Widget profileSummary(User user) {
             style: TextStyle(
               fontSize: 20,
               height: 1.1,
-              fontWeight: FontWeight(500),
+              fontWeight: FontWeight.w500,
               color: Colors.white,
             ),
           ),
@@ -223,13 +219,7 @@ Widget profileSummary(User user) {
             SizedBox(
               width: 18,
               height: 18,
-              child: SizedBox(
-                width: 18,
-                height: 18,
-                child: Image.asset(
-                  profilePremiumBadge,
-                ),
-              ),
+              child: Image.asset(profilePremiumBadge),
             ),
         ],
       ),
@@ -245,16 +235,15 @@ Widget profileSummary(User user) {
   );
 }
 
-Widget profileActions(User user, bool isME) {
+Widget profileActions(bool isMe) {
   return Row(
     spacing: 8,
     children: [
-      if (isME) ...[
+      if (isMe) ...[
         profileButton(setProfilePhoto, 'Set Photo', 21, 23),
         profileButton(editProfile, 'Edit Info', 16, 16),
         profileButton(profileSettings, 'Settings', 21, 20),
-      ],
-      if (user.id != 0) ...[
+      ] else ...[
         profileButton(messageAction, 'Message', 20, 20),
         profileButton(muteNotifications, 'Mute', 20, 18),
         profileButton(callAction, 'Call', 20, 20),
@@ -288,7 +277,7 @@ Widget profileButton(
         title,
         style: TextStyle(
           fontSize: 11,
-          fontWeight: FontWeight(500),
+          fontWeight: FontWeight.w500,
           color: Colors.white,
           height: 1.1,
         ),
@@ -357,28 +346,27 @@ Widget profileDetailItem(String value, String label) {
 }
 
 Widget tabBar(ValueChanged<int> onItemTapped, int selectedIndex) {
-  List<TabBarItem> tabBarItems = [
-    TabBarItem(title: 'Posts', isMuted: false),
-    TabBarItem(title: 'Gifts', isMuted: false),
-    TabBarItem(title: 'Media', isMuted: false),
-    TabBarItem(title: 'Files', isMuted: false),
-    TabBarItem(title: 'Music', isMuted: false),
-  ];
+  const titles = ['Posts', 'Gifts', 'Media', 'Files', 'Music'];
 
   return Padding(
     padding: const EdgeInsets.all(14),
     child: TelegramTabBar(
-      onItemTapped: onItemTapped,
-      selectedIndex: selectedIndex,
       horizontalMargin: 12,
       verticalMargin: 8,
       height: 36,
-      tabBarItems: tabBarItems,
+      items: [
+        for (int i = 0; i < titles.length; i++)
+          TabBarItem(
+            title: titles[i],
+            isSelected: selectedIndex == i,
+            onTap: () => onItemTapped(i),
+          ),
+      ],
     ),
   );
 }
 
-Widget postsGrid(User user, bool isMe) {
+Widget postsGrid(User user) {
   if (user.posts.isEmpty) {
     return const Center(
       child: Text(
@@ -400,9 +388,8 @@ Widget postsGrid(User user, bool isMe) {
       padding: EdgeInsets.only(
         right: 1,
         left: 1,
-        bottom: isMe ? 100 : 50,
+        bottom: 50,
       ),
-      shrinkWrap: true,
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
         mainAxisExtent: 255,
