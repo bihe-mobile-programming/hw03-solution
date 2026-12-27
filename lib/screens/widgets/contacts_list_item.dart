@@ -14,7 +14,10 @@ class ContactsListItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // The badge depends on the id, so a user always has the same badge.
-    final badge = _premiumBadgeAssets[user.id % _premiumBadgeAssets.length];
+    // The premium ids are 1, 3, 6 and 9. Dividing by 3 first gives 0, 1, 2
+    // and 3, so the users get different badges.
+    final badge =
+        _premiumBadgeAssets[user.id ~/ 3 % _premiumBadgeAssets.length];
 
     return InkWell(
       onTap: () {
@@ -37,7 +40,7 @@ class ContactsListItem extends StatelessWidget {
                   gradient: user.hasStory ? storyGradient : null,
                   imageUrl: user.avatarUrl,
                 ),
-                if (user.isOnline) OnlineDot(top: 31, left: 31, diameter: 7),
+                if (user.isOnline) OnlineDot(top: 33, left: 33, diameter: 7),
               ],
             ),
             Column(

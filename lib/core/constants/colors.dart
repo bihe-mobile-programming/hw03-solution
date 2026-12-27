@@ -27,6 +27,18 @@ const storyGradient = LinearGradient(
   end: Alignment.bottomCenter,
 );
 
+// Backgrounds for avatars without a picture.
+// They are all dark enough for a white letter.
+const avatarColors = [
+  Colors.red,
+  Colors.pink,
+  Colors.purple,
+  Colors.deepPurple,
+  Colors.indigo,
+  Colors.teal,
+  Colors.brown,
+];
+
 // Profile screen.
 const profileActionButtonBackground = Color(0x26FFFFFF);
 const profileOnlineStatus = Color(0xFFCCFFFF);

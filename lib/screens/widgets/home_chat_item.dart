@@ -66,7 +66,7 @@ Widget chatAvatar(Chat chat) {
         imageUrl: user.avatarUrl,
         gradient: user.hasStory ? storyGradient : null,
       ),
-      if (user.isOnline) OnlineDot(top: 38, left: 38, diameter: 8),
+      if (user.isOnline) OnlineDot(top: 39.5, left: 39.5, diameter: 8),
     ],
   );
 }

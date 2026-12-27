@@ -72,7 +72,7 @@ Widget networkAvatar(
     decoration: BoxDecoration(
       // The colour depends on the name, so it stays the same on every rebuild.
       color: imageUrl == null
-          ? Colors.primaries[userName.length % Colors.primaries.length]
+          ? avatarColors[userName.length % avatarColors.length]
           : null,
       borderRadius: BorderRadius.circular(100),
     ),
